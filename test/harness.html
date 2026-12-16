@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%}#host{height:100vh}</style></head><body><div id="host"></div>
+<script type="module">
+import { mockRelay, fakeReact } from "./mock-relay.js";
+import * as plugin from "../plugin.js";
+const p = new URLSearchParams(location.search), role = p.get("role") || "owner";
+const TUN = "d7a1cd0b88befd6acdcce5622437fe6ec5ebdef8f50d72e598279691a4030572", PRAE = "f8ffea0f51201dffc29c749903416b37afe3119d55f9666133aa2b319cf2d375";
+const shared = window.opener?.__events || JSON.parse(sessionStorage.getItem("events") || "[]");
+const relay = mockRelay({ me: role === "owner" ? TUN : PRAE, events: shared, channels: [
+  { id: plugin.CHANNEL_ID, name: "Cameraman Queue", role: role === "none" ? null : role === "owner" ? "owner" : "guest" },
+  { id: plugin.PRIVATE_CHANNEL_ID, name: "Cameraman Queue · Private", role: role === "owner" ? "owner" : null } ] });
+window.__relay = relay;
+const React = fakeReact(); let page;
+plugin.apply({ react: React, relay, pages: { register: x => { page = x; } } });
+window.__pageTitle = page.title;
+// the component's ref is the first useRef call: point it at the host and run its effect
+const ref = { current: document.getElementById("host") };
+React.useRef = () => ref; React.effects.length = 0; page.component(); React.effects.forEach(f => f());
+window.__ready = true;
+</script></body></html>

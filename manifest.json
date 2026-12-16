@@ -1,0 +1,11 @@
+{
+  "id": "perspective.cameraman-queue",
+  "name": "Cameraman Queue",
+  "apiVersion": 1,
+  "minBuzzVersion": "1.0.19",
+  "description": "Freelance Cameraman Queue for Perspective. Data is kept in two private channels: only their members can see it.",
+  "discovery": {
+    "category": "productivity",
+    "tags": ["Perspective", "Freelance", "Queue"]
+  }
+}

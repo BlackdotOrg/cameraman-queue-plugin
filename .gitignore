@@ -1,0 +1,8 @@
+.DS_Store
+.env*
+*.key
+*.pem
+node_modules/
+*.log
+*.bak
+test/*.json
