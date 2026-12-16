@@ -34,7 +34,7 @@ if (arg("--db")) {
     for (const [id, d] of each) { if (id == null || !d) continue; const { id: _i, ...data } = d; put(c, String(id), data); }
   }
   // shoots: the artifact stored changes over the built-in history; a delete is kept as del:true
-  for (const id in cols.shoots || {}) { const s = cols.shoots[id]; if (!s.cam && !s.ast && Array.isArray(s.c)) { s.cam = s.c.filter(n => DEFCAM.includes(n)); s.ast = s.c.filter(n => !DEFCAM.includes(n)); delete s.c; } }
+  // (legacy c/n shoots are kept as they are: the page reads them the way the artifact did)
   // files: join each file's parts and split them again at a size every relay record can hold
   for (const c of ["tpl", "idc", "wht"]) {
     const parts = cols[c + "part"] || {}, fresh = {};
@@ -42,6 +42,7 @@ if (arg("--db")) {
       const m = cols[c][key]; let b64 = "";
       for (let i = 0; i < m.parts; i++) { const p = parts[`${key}-${m.ver}-${i}`]; if (!p) { console.error(`missing part ${i} of ${c}/${key}: skipped`); b64 = null; break; } b64 += p.d; }
       if (b64 === null) { delete cols[c][key]; continue; }
+      if (Array.from({ length: m.parts }, (_, i) => parts[`${key}-${m.ver}-${i}`].d.length).every(n => n <= 240000)) { for (let i = 0; i < m.parts; i++) fresh[`${key}-${m.ver}-${i}`] = parts[`${key}-${m.ver}-${i}`]; continue; } // fits: ids unchanged
       const n = Math.max(1, Math.ceil(b64.length / PART));
       for (let i = 0; i < n; i++) fresh[`${key}-${m.ver}-${i}`] = { d: b64.slice(i * PART, (i + 1) * PART) };
       m.parts = n;
