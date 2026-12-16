@@ -3,6 +3,13 @@ import { readFileSync, writeFileSync } from "node:fs";
 const r = f => readFileSync(new URL(f, import.meta.url), "utf8");
 const fonts = JSON.parse(r("vendor/fonts.json"));
 const lib = (name, file) => `  (function () { var exports, module, define;\n${r(file)}\n  }).call(globalThis);`;
+// The artifact itself: markup, styles and code, from vendor/artifact.html.
+const art = r("vendor/artifact.html");
+const pick = (re, what) => { const m = art.match(re); if (!m) throw new Error("artifact.html: no " + what); return m[1]; };
+const artCss = pick(/<style>([\s\S]*?)<\/style>/, "style")
+  .replace(/:root\b/g, ":host").replace(/html,body\{margin:0\}/g, "").replace(/body\.ro\b/g, ".app.ro").replace(/(^|[\s,}])body\{/g, "$1.app{");
+const artBody = pick(/<body[^>]*>([\s\S]*?)<script>/, "body");
+const artJs = [...art.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n");
 const out = `// Freelance Cameraman Queue: Buzz plugin, API v1. Built by build.mjs from src/ — edit src/, then run: node build.mjs
 // DATA: every record is one Buzz artifact (kind 45010) in a private channel. Type = "camq.<collection>";
 // content = {"v":1,"id":"<record id>","data":{...}}. Who can see or edit is decided by the channels:
@@ -22,7 +29,13 @@ const MAX_WRITE_TRIES = 5;
 
 ${r("src/store.js")}
 
-${r("src/css.js")}
+/* The artifact's styles and markup (body styles moved to .app, :root to :host). */
+const ART_CSS = ${JSON.stringify(artCss)};
+const ART_BODY = ${JSON.stringify(artBody)};
+/* The artifact's own code, unchanged. Its page globals are handed in: see mountQueue. */
+function runArtifact(document, window, location, scrollTo) {
+${artJs}
+}
 
 /* Fonts: Mitr (Google Fonts, SIL OFL 1.1) and IBM Plex Sans Thai (Copyright IBM Corp., SIL OFL 1.1),
  * [family, weight, characters, woff2 in base64]. Loaded from memory: Buzz pages can't fetch fonts. */

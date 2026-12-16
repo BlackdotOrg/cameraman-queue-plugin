@@ -351,189 +351,380 @@ function createStore(relay, listener, cfg) {
 }
 
 
-/* ---------- styles: taken from the Freelance Cameraman Queue artifact ---------- */
-/* VOICE everyday team tool, friendly, tidy, a little sparkle
-   IDEA the crew booking sheet pinned in the production office, with a sticker star on every locked shoot
-   COLOUR lilac-to-aqua page wash; PER #0245ED, YIN #FF7E00; #8b41f2 #41FFA7 #73f5db #d5afe0 for decoration; navy ink
-   TYPE Mitr for titles and numbers + IBM Plex Sans Thai for text */
-const CSS = `:host{display:block;overflow:auto;color-scheme:light;
---ink:#1d1a3a;--mute:#5c5878;--line:#ddd0ec;--card:#ffffff;
---per:#0245ED;--yin:#FF7E00;--pu:#8b41f2;--mi:#41FFA7;--aq:#73f5db;--li:#d5afe0;
---perT:color-mix(in srgb,#0245ED 9%,#fff);--yinT:color-mix(in srgb,#FF7E00 13%,#fff);
---puT:color-mix(in srgb,#8b41f2 14%,#fff);--miT:color-mix(in srgb,#41FFA7 30%,#fff);--aqT:color-mix(in srgb,#73f5db 40%,#fff);--liT:color-mix(in srgb,#d5afe0 45%,#fff);
---warn:#c8173f;--ok:#0a7a4c}
-*{box-sizing:border-box;min-width:0}
-.app{background:linear-gradient(180deg,#f4eafb 0%,#eef4ff 45%,#e7fbf6 100%);color:var(--ink);font:14px/1.45 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;min-height:100%;position:relative}
-h1,h2,h3,.num,.tab{font-family:Mitr,"IBM Plex Sans Thai",sans-serif;font-weight:500}
-.band{padding:clamp(14px,2.2vw,26px) max(2.5vw,12px)}
-.wrap{max-width:1480px;margin:0 auto}
-.top{position:relative;overflow:hidden;background:linear-gradient(115deg,#8b41f2 0%,#5b3df0 45%,#0245ED 100%);color:#fff}
-.top svg.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.top .wrap{position:relative;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}
-h1{font-size:clamp(24px,3.4vw,36px);line-height:1.1;margin:0;text-wrap:balance}
-.sub{margin:4px 0 0;color:#e6ddff}
-.sync{font-size:13px;color:var(--ink);display:flex;gap:8px;align-items:center;background:rgb(255 255 255/.85);padding:5px 12px;border-radius:999px}
-.sync i{width:9px;height:9px;border-radius:50%;background:#8b90a8}
-.sync.ok i{background:#16b36e}.sync.bad i{background:var(--warn)}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
-.tab{border:0;font-size:16px;padding:6px 18px;border-radius:999px;background:rgb(255 255 255/.18);color:#fff;cursor:pointer;min-height:40px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.35)}
-.tab:hover{background:rgb(255 255 255/.3)}
-.tab[aria-selected=true]{background:var(--mi);color:var(--ink);box-shadow:none}
-.tab.fl{margin-left:auto;display:inline-flex;gap:6px;align-items:center}
-.tab.fl svg{width:15px;height:15px;fill:currentColor}
-:focus-visible{outline:3px solid var(--pu);outline-offset:2px}
-.ctl .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:4px 14px;min-height:36px;font:inherit;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--pu);border-color:var(--pu);color:#fff}
-.chip[data-f=per][aria-pressed=true]{background:var(--per);border-color:var(--per)}
-.chip[data-f=yin][aria-pressed=true]{background:var(--yin);border-color:var(--yin);color:#fff}
-input,select{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:6px 10px;min-height:38px}
-#q{flex:1 1 200px;max-width:320px}
-.add{margin-left:auto;border:0;background:var(--pu);color:#fff;border-radius:11px;padding:8px 18px;font:500 15px Mitr,sans-serif;cursor:pointer;min-height:38px}
-.month{margin:0 0 20px}
-.month h2{font-size:16px;margin:0 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.month h2 .mn{background:var(--pu);color:#fff;border-radius:999px;padding:2px 14px}
-.month h2 small{font:400 13px "IBM Plex Sans Thai",sans-serif;color:var(--mute)}
-.scroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:12px;background:#fff}
-table.bk{border-collapse:collapse;width:100%;min-width:860px;font-size:13px}
-.bk th,.bk td{padding:4px 4px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,#fff);text-align:center;vertical-align:middle}
-.bk tr:last-child td{border-bottom:0}
-.bk thead th{font-size:12px;font-weight:600;color:#fff;background:var(--pu);white-space:nowrap;padding:5px 4px;line-height:1.3}
-.bk thead th.c{background:var(--mi);color:var(--ink)}
-.bk thead th.a{background:var(--aq);color:var(--ink)}
-.bk tr.per td:first-child{box-shadow:inset 5px 0 var(--per)}
-.bk tr.yin td:first-child{box-shadow:inset 5px 0 var(--yin)}
-.bk tr.etc td:first-child{box-shadow:inset 5px 0 var(--pu)}
-.bk tr.per{background:var(--perT)}.bk tr.yin{background:var(--yinT)}.bk tr.etc{background:var(--puT)}
-td.date{text-align:left;white-space:nowrap;width:5.6em;font-variant-numeric:tabular-nums;padding-left:10px!important;line-height:1.25}
-td.date small{display:block;color:var(--mute);font-size:11.5px}
-td.det{text-align:left}
-.det button{all:unset;cursor:pointer;display:block;width:100%;line-height:1.35}
-.pg{display:inline-block;font:500 11px Mitr,sans-serif;border-radius:5px;padding:0 6px;margin-right:5px;vertical-align:1px}
-.pg.per{background:var(--per);color:#fff}.pg.yin{background:var(--yin);color:#fff}.pg.etc{background:var(--pu);color:#fff}
-td.s{width:5.9em}
-.bk select{font-size:12.5px;min-height:28px;padding:2px 2px 2px 5px;width:5.7em;border-radius:7px;background:rgb(255 255 255/.85)}
-.bk select.set{border-color:#2fd99a;background:var(--miT)}
-.bk td.a select.set{border-color:#b98bc9;background:var(--liT)}
-.bk select.xtra:not(.set){border-style:dashed;opacity:.75}
-.who{font-size:12.5px;white-space:nowrap}
-.off{color:var(--line);font-size:15px}
-td.pax{white-space:nowrap;width:5.6em}
-.stars{display:inline-flex;gap:1px;vertical-align:middle}
-.stars svg{width:13px;height:13px;fill:none;stroke:#c4b6d8;stroke-width:2}
-.stars svg.on{fill:var(--pu);stroke:var(--pu)}
-.stars svg.on.ex{fill:var(--mi);stroke:#13b874}
-td.ok{width:7em}
-.okb{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--pu);border-radius:999px;padding:2px 9px 2px 5px;background:#fff;cursor:pointer;font:500 12px Mitr,sans-serif;color:var(--pu);min-height:28px;white-space:nowrap}
-.okb:disabled{cursor:default}
-.okb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
-.okb.ok{background:var(--mi);border-color:#13b874;color:#064a2e}
-.okb.ok svg{fill:#064a2e;stroke:#064a2e}
-.okb.x{background:#ffd3dc;border-color:#f08aa0;color:var(--warn)}
-.okb.x svg{fill:var(--warn);stroke:var(--warn)}
-td.rm{width:9.5em}
-td.rm input{font-size:12.5px;min-height:28px;padding:2px 6px;width:100%;border-radius:7px;background:rgb(255 255 255/.85)}
-tr.x td{color:var(--mute)}
-tr.x .t,tr.x .who{text-decoration:line-through}
-.tag{font:500 11px Mitr,sans-serif;border-radius:5px;padding:0 6px;background:var(--pu);color:#fff;margin-left:4px;white-space:nowrap}
-.tag.c{background:#e0244d;color:#fff}
-tr.next td.date{background:var(--mi)}
-.empty{padding:30px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:14px;background:#fff}
-.card{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
-.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.card h2 svg{width:16px;height:16px;fill:var(--pu)}
-.statsg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:16px;align-items:start}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.fig1{border-radius:11px;padding:8px 10px;background:var(--pu);color:#fff}
-.fig1:nth-child(2){background:var(--per)}.fig1:nth-child(3){background:var(--yin);color:#fff}.fig1:nth-child(4){background:var(--mi);color:var(--ink)}
-.fig1 .num{font-size:22px;line-height:1.1}
-.fig1 span{font-size:12px;opacity:.85}
-.ppl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.ppl b{font-weight:500;font-size:12px;color:var(--mute);margin-right:2px}
-.ppl .br{flex-basis:100%;height:0}
-.pc{font-size:13px;border-radius:999px;padding:1px 10px;background:var(--aqT);border:1px solid var(--line);white-space:nowrap}
-.pc.a{background:var(--liT)}
-.pc em{font-style:normal;font-family:Mitr,sans-serif;margin-left:4px}
-.pc.z{opacity:.5}
-.dtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-.dir{width:100%;border-collapse:collapse;font-size:14px}
-.dir th{font-size:12px;color:#fff;font-weight:600;text-align:left;padding:5px 8px;background:var(--pu);white-space:nowrap}
-.dir td{padding:5px 8px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,#fff);vertical-align:middle}
-.dir tr:nth-child(even) td{background:#faf6fd}
-.dir tr:last-child td{border-bottom:0}
-.dir td.nm{white-space:nowrap;font-weight:500}
-.role{display:inline-block;font-size:12px;border-radius:6px;padding:0 8px;white-space:nowrap}
-.role.cam{background:var(--aq)}.role.ast{background:var(--li)}.role.mu{background:#ffc7e3}.role.van{background:color-mix(in srgb,#FF7E00 35%,#fff)}
-.dir .em,.em{color:var(--mute)}
-.dir input,.dir select{font-size:14px;min-height:34px;padding:4px 8px;width:100%}
-.acts2{white-space:nowrap;text-align:right}
-.mini{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer;min-height:30px;white-space:nowrap}
-.mini.pri{background:var(--pu);border-color:var(--pu);color:#fff}
-.mini.del{color:var(--warn)}
-td.jc{width:7.4em}
-td.jc input{font:600 12px Mitr,sans-serif;min-height:26px;padding:1px 8px;width:100%;border-radius:999px;text-align:center;border:1.5px dashed #f26b8a;background:transparent;color:#f26b8a}
-td.jc input.on{background:#f26b8a;color:#fff;border:1.5px solid #f26b8a}
-td.jc input::placeholder{color:#f26b8a;opacity:.7}
-.jcb{display:inline-block;background:#f26b8a;color:#fff;font:600 11.5px Mitr,sans-serif;border-radius:999px;padding:1px 9px;margin-left:5px;white-space:nowrap}
-.app.ro #addBtn{display:none}
-.rwarn{background:#fff1d6;border-radius:10px;padding:8px 12px;font-size:13px}
-.rh{margin:4px 0 0;font:600 16px Mitr,sans-serif}
-.wht{display:grid;gap:6px}
-.wrow{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto auto;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
-.wrow .em{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rbs{display:flex;gap:6px;align-items:center}
-label.up{display:inline-flex;align-items:center;cursor:pointer}
-.pbox{width:min(640px,100%)}
-.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sp2{grid-column:span 2}
-.pbox textarea{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;resize:vertical;width:100%;background:#fff;color:var(--ink)}
-.idrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.idprev{width:200px;min-height:60px;border:1.5px dashed var(--line);border-radius:10px;display:grid;place-items:center;overflow:hidden;font-size:13px;padding:4px}
-.idprev img{width:100%;display:block;border-radius:6px}
-td.idc{white-space:nowrap;font-size:12px}
-.ok1{display:inline-block;font-size:10.5px;background:var(--aqT);border-radius:5px;padding:0 5px;margin-left:4px}
-@media(max-width:600px){.row3{grid-template-columns:minmax(0,1fr)}.sp2{grid-column:auto}.wrow{grid-template-columns:minmax(0,1fr) auto}}
-.mini.pr{display:inline-flex;align-items:center;gap:4px;background:var(--aqT);border-color:#3fcfb6}
-.mini.pr svg,.rbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rbox{width:min(780px,100%)}
-.rfile{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--liT);border-radius:12px;padding:10px 12px}
-.rfile b{font-weight:600}.rfile .em{color:var(--mute);font-size:13px}
-.rlist{display:grid;gap:6px;max-height:52vh;overflow:auto;padding-right:2px}
-.ritem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
-.ritem.per{border-left:5px solid var(--per)}.ritem.yin{border-left:5px solid var(--yin)}.ritem.etc{border-left:5px solid var(--pu)}
-.ritem .dt{font:500 13px Mitr,sans-serif;white-space:nowrap}
-.ritem .b2{grid-column:2/4;font-size:12.5px;color:var(--mute)}
-.ritem .in{font-size:11px;background:var(--mi);border-radius:5px;padding:0 6px;margin-left:4px}
-.rbtn{display:inline-flex;align-items:center;gap:5px;border:0;background:var(--pu);color:#fff;border-radius:9px;padding:6px 12px;font:500 13px Mitr,sans-serif;cursor:pointer;min-height:34px}
-.rbtn:disabled{opacity:.45;cursor:default}
-.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink)}
-.chk input{min-height:auto;width:18px;height:18px}
-.note{font-size:12.5px;color:var(--mute);margin:8px 0 0}
-.foot{font-size:13px;color:var(--mute)}
-[hidden]{display:none!important}
-.dlg{position:fixed;inset:0;background:rgb(20 10 40/.45);display:none;place-items:center;padding:16px;z-index:9}
-.dlg.on{display:grid}
-.box{background:#fff;border-radius:16px;padding:20px;width:min(520px,100%);max-height:calc(100% - 20px);overflow:auto;display:grid;gap:12px;border-top:6px solid var(--pu)}
-.box h2{margin:0;font-size:22px}
-.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
-.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:4px}
-.btn{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:7px 16px;font:inherit;cursor:pointer;min-height:40px}
-.btn.pri{background:var(--pu);border-color:var(--pu);color:#fff}
-.btn.del{color:var(--warn)}
-.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:9px 14px;display:none;gap:12px;align-items:center;z-index:10;max-width:calc(100% - 32px)}
-.toast.on{display:flex}
-.toast button{all:unset;cursor:pointer;font-weight:600;color:var(--mi)}
-.lock{max-width:560px;margin:40px auto;text-align:center;display:grid;gap:10px;justify-items:center}
-.lock svg{width:44px;height:44px;fill:var(--pu)}
-.lock h2{margin:0;font-size:22px}
-.lock p{margin:0;color:var(--mute)}
-.io{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
-@media(max-width:900px){.statsg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.add{margin-left:0}.tab.fl{margin-left:0}.row2{grid-template-columns:minmax(0,1fr)}
- .dir thead{display:none}.dir tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 8px;padding:8px 4px;border-bottom:1px solid var(--line)}.dir td{border:0;padding:2px 4px;background:none!important}.dir td.nm,.dir td.acts2{grid-column:1/-1}.dir td.acts2{text-align:left}}
-@media(prefers-reduced-motion:no-preference){.top svg.sky>svg{animation:tw 3.2s ease-in-out infinite alternate}.top svg.sky>svg:nth-child(3n){animation-delay:1.1s}.top svg.sky>svg:nth-child(3n+1){animation-delay:2s}@keyframes tw{from{opacity:.35}to{opacity:1}}}
-`;
+/* The artifact's styles and markup (body styles moved to .app, :root to :host). */
+const ART_CSS = "\n/* VOICE everyday team tool, friendly, tidy, a little sparkle\n   IDEA the crew booking sheet pinned in the production office, with a sticker star on every locked shoot\n   PICTURE the board itself; a starry purple-to-blue header band; dense coloured month tables that fit one screen\n   COLOUR lilac-to-aqua page wash; PER #0245ED, YIN #FF7E00; #8b41f2 #41FFA7 #73f5db #d5afe0 for decoration; navy ink\n   TYPE Mitr for titles and numbers + IBM Plex Sans Thai for text, small table type to fit the screen\n   LAYOUT header band with year tabs + Freelance tab; filters; month tables newest first; stats full-width at the end */\n:host{color-scheme:light;\n--ink:#1d1a3a;--mute:#5c5878;--line:#ddd0ec;--card:#ffffff;\n--per:#0245ED;--yin:#FF7E00;--pu:#8b41f2;--mi:#41FFA7;--aq:#73f5db;--li:#d5afe0;\n--perT:color-mix(in srgb,#0245ED 9%,#fff);--yinT:color-mix(in srgb,#FF7E00 13%,#fff);\n--puT:color-mix(in srgb,#8b41f2 14%,#fff);--miT:color-mix(in srgb,#41FFA7 30%,#fff);--aqT:color-mix(in srgb,#73f5db 40%,#fff);--liT:color-mix(in srgb,#d5afe0 45%,#fff);\n--warn:#c8173f;--ok:#0a7a4c}\n*{box-sizing:border-box;min-width:0}\n\n.app{background:linear-gradient(180deg,#f4eafb 0%,#eef4ff 45%,#e7fbf6 100%) fixed;color:var(--ink);font:14px/1.45 \"IBM Plex Sans Thai\",system-ui,sans-serif;overflow-x:clip;min-height:100vh}\nh1,h2,h3,.num,.tab{font-family:Mitr,\"IBM Plex Sans Thai\",sans-serif;font-weight:500}\n.band{padding:clamp(14px,2.2vw,26px) max(2.5vw,12px)}\n.wrap{max-width:1480px;margin:0 auto}\n.top{position:relative;overflow:hidden;background:linear-gradient(115deg,#8b41f2 0%,#5b3df0 45%,#0245ED 100%);color:#fff}\n.top svg.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n.top .wrap{position:relative;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}\nh1{font-size:clamp(24px,3.4vw,36px);line-height:1.1;margin:0;text-wrap:balance}\n.sub{margin:4px 0 0;color:#e6ddff}\n.sync{font-size:13px;color:var(--ink);display:flex;gap:8px;align-items:center;background:rgb(255 255 255/.85);padding:5px 12px;border-radius:999px}\n.sync i{width:9px;height:9px;border-radius:50%;background:#8b90a8}\n.sync.ok i{background:#16b36e}.sync.bad i{background:var(--warn)}\n.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}\n.tab{border:0;font-size:16px;padding:6px 18px;border-radius:999px;background:rgb(255 255 255/.18);color:#fff;cursor:pointer;min-height:40px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.35)}\n.tab:hover{background:rgb(255 255 255/.3)}\n.tab[aria-selected=true]{background:var(--mi);color:var(--ink);box-shadow:none}\n.tab.fl{margin-left:auto;display:inline-flex;gap:6px;align-items:center}\n.tab.fl svg{width:15px;height:15px;fill:currentColor}\n:focus-visible{outline:3px solid var(--pu);outline-offset:2px}\n.ctl .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\n.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:4px 14px;min-height:36px;font:inherit;cursor:pointer}\n.chip[aria-pressed=true]{background:var(--pu);border-color:var(--pu);color:#fff}\n.chip[data-f=per][aria-pressed=true]{background:var(--per);border-color:var(--per)}\n.chip[data-f=yin][aria-pressed=true]{background:var(--yin);border-color:var(--yin);color:#fff}\ninput,select{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:6px 10px;min-height:38px}\n#q{flex:1 1 200px;max-width:320px}\n.add{margin-left:auto;border:0;background:var(--pu);color:#fff;border-radius:11px;padding:8px 18px;font:500 15px Mitr,sans-serif;cursor:pointer;min-height:38px}\n.month{margin:0 0 20px}\n.month h2{font-size:16px;margin:0 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}\n.month h2 .mn{background:var(--pu);color:#fff;border-radius:999px;padding:2px 14px}\n.month h2 small{font:400 13px \"IBM Plex Sans Thai\",sans-serif;color:var(--mute)}\n.scroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:12px;background:#fff}\ntable.bk{border-collapse:collapse;width:100%;min-width:860px;font-size:13px}\n.bk th,.bk td{padding:4px 4px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,#fff);text-align:center;vertical-align:middle}\n.bk tr:last-child td{border-bottom:0}\n.bk thead th{font-size:12px;font-weight:600;color:#fff;background:var(--pu);white-space:nowrap;padding:5px 4px;line-height:1.3}\n.bk thead th.c{background:var(--mi);color:var(--ink)}\n.bk thead th.a{background:var(--aq);color:var(--ink)}\n.bk tr.per td:first-child{box-shadow:inset 5px 0 var(--per)}\n.bk tr.yin td:first-child{box-shadow:inset 5px 0 var(--yin)}\n.bk tr.etc td:first-child{box-shadow:inset 5px 0 var(--pu)}\n.bk tr.per{background:var(--perT)}.bk tr.yin{background:var(--yinT)}.bk tr.etc{background:var(--puT)}\ntd.date{text-align:left;white-space:nowrap;width:5.6em;font-variant-numeric:tabular-nums;padding-left:10px!important;line-height:1.25}\ntd.date small{display:block;color:var(--mute);font-size:11.5px}\ntd.det{text-align:left}\n.det button{all:unset;cursor:pointer;display:block;width:100%;line-height:1.35}\n.pg{display:inline-block;font:500 11px Mitr,sans-serif;border-radius:5px;padding:0 6px;margin-right:5px;vertical-align:1px}\n.pg.per{background:var(--per);color:#fff}.pg.yin{background:var(--yin);color:#fff}.pg.etc{background:var(--pu);color:#fff}\ntd.s{width:5.9em}\n.bk select{font-size:12.5px;min-height:28px;padding:2px 2px 2px 5px;width:5.7em;border-radius:7px;background:rgb(255 255 255/.85)}\n.bk select.set{border-color:#2fd99a;background:var(--miT)}\n.bk td.a select.set{border-color:#b98bc9;background:var(--liT)}\n.bk select.xtra:not(.set){border-style:dashed;opacity:.75}\n.who{font-size:12.5px;white-space:nowrap}\n.off{color:var(--line);font-size:15px}\ntd.pax{white-space:nowrap;width:5.6em}\n.stars{display:inline-flex;gap:1px;vertical-align:middle}\n.stars svg{width:13px;height:13px;fill:none;stroke:#c4b6d8;stroke-width:2}\n.stars svg.on{fill:var(--pu);stroke:var(--pu)}\n.stars svg.on.ex{fill:var(--mi);stroke:#13b874}\ntd.ok{width:7em}\n.okb{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--pu);border-radius:999px;padding:2px 9px 2px 5px;background:#fff;cursor:pointer;font:500 12px Mitr,sans-serif;color:var(--pu);min-height:28px;white-space:nowrap}\n.okb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}\n.okb.ok{background:var(--mi);border-color:#13b874;color:#064a2e}\n.okb.ok svg{fill:#064a2e;stroke:#064a2e}\n.okb.x{background:#ffd3dc;border-color:#f08aa0;color:var(--warn)}\n.okb.x svg{fill:var(--warn);stroke:var(--warn)}\ntd.rm{width:9.5em}\ntd.rm input{font-size:12.5px;min-height:28px;padding:2px 6px;width:100%;border-radius:7px;background:rgb(255 255 255/.85)}\ntr.x td{color:var(--mute)}\ntr.x .t,tr.x .who{text-decoration:line-through}\n.tag{font:500 11px Mitr,sans-serif;border-radius:5px;padding:0 6px;background:var(--pu);color:#fff;margin-left:4px;white-space:nowrap}\n.tag.c{background:#e0244d;color:#fff}\ntr.next td.date{background:var(--mi)}\n.empty{padding:30px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:14px;background:#fff}\n.card{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}\n.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n.card h2 svg{width:16px;height:16px;fill:var(--pu)}\n.statsg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:16px;align-items:start}\n.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}\n.fig1{border-radius:11px;padding:8px 10px;background:var(--pu);color:#fff}\n.fig1:nth-child(2){background:var(--per)}.fig1:nth-child(3){background:var(--yin);color:#fff}.fig1:nth-child(4){background:var(--mi);color:var(--ink)}\n.fig1 .num{font-size:22px;line-height:1.1}\n.fig1 span{font-size:12px;opacity:.85}\n.ppl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}\n.ppl b{font-weight:500;font-size:12px;color:var(--mute);margin-right:2px}\n.ppl .br{flex-basis:100%;height:0}\n.pc{font-size:13px;border-radius:999px;padding:1px 10px;background:var(--aqT);border:1px solid var(--line);white-space:nowrap}\n.pc.a{background:var(--liT)}\n.pc em{font-style:normal;font-family:Mitr,sans-serif;margin-left:4px}\n.pc.z{opacity:.5}\n.dtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}\n.dir{width:100%;border-collapse:collapse;font-size:14px}\n.dir th{font-size:12px;color:#fff;font-weight:600;text-align:left;padding:5px 8px;background:var(--pu);white-space:nowrap}\n.dir td{padding:5px 8px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,#fff);vertical-align:middle}\n.dir tr:nth-child(even) td{background:#faf6fd}\n.dir tr:last-child td{border-bottom:0}\n.dir td.nm{white-space:nowrap;font-weight:500}\n.role{display:inline-block;font-size:12px;border-radius:6px;padding:0 8px;white-space:nowrap}\n.role.cam{background:var(--aq)}.role.ast{background:var(--li)}.role.mu{background:#ffc7e3}.role.van{background:color-mix(in srgb,#FF7E00 35%,#fff)}\n.dir .em{color:var(--mute)}\n.dir input,.dir select{font-size:14px;min-height:34px;padding:4px 8px;width:100%}\n.acts2{white-space:nowrap;text-align:right}\n.mini{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer;min-height:30px;white-space:nowrap}\n.mini.pri{background:var(--pu);border-color:var(--pu);color:#fff}\n.mini.del{color:var(--warn)}\n.dir{font-size:12.5px}.dir th{font-size:11.5px}.dir td{padding:4px 6px;white-space:nowrap}.dir th{padding:5px 6px}\n.dir .role{font-size:11px}\n.ico{margin-left:3px;display:inline-grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--pu);cursor:pointer;padding:0;vertical-align:middle}\n.ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n.ico:hover{background:var(--liT)}.ico.del{color:var(--warn)}.ico.sure{width:auto;padding:0 8px;font-size:11.5px;font-weight:600}\n.dir .mini.pr{font-size:12px;padding:3px 8px}\ntd.jc{width:7.4em}\ntd.jc input{font:400 11.5px/1.2 \"IBM Plex Sans Thai\",sans-serif;min-height:24px;padding:1px 4px;width:100%;border-radius:999px;text-align:center;border:1.5px dashed #f26b8a;background:transparent;color:#f26b8a}\ntd.jc input.on{background:#f26b8a;color:#fff;border:1.5px solid #f26b8a}\ntd.jc input::placeholder{color:#f26b8a;opacity:.7}\n.jcb{display:inline-block;background:#f26b8a;color:#fff;font:400 11.5px/1.5 \"IBM Plex Sans Thai\",sans-serif;border-radius:999px;padding:1px 9px;margin-left:5px;white-space:nowrap}\n.app.ro #addBtn,.app.ro #expBtn{display:none}\n.exp{margin-left:auto;border:1.5px solid var(--pu);background:#fff;color:var(--pu);border-radius:10px;padding:4px 12px;font:500 13px Mitr,sans-serif;cursor:pointer;min-height:32px}.exp:disabled{opacity:.5;cursor:wait}\n.rwarn{background:#fff1d6;border-radius:10px;padding:8px 12px;font-size:13px}\n.rh{margin:4px 0 0;font:600 16px Mitr,sans-serif}\n.wht{display:grid;gap:6px}\n.wrow{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto auto;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}\n.wrow .em{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.rbs{display:flex;gap:6px;align-items:center}\nlabel.up{display:inline-flex;align-items:center;cursor:pointer}\n.pbox{width:min(640px,100%)}\n.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sp2{grid-column:span 2}\n.pbox textarea{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;resize:vertical;width:100%;background:#fff;color:var(--ink)}\n.idrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}\n.idprev{width:200px;min-height:60px;border:1.5px dashed var(--line);border-radius:10px;display:grid;place-items:center;overflow:hidden;font-size:13px;padding:4px}\n.idprev img{width:100%;display:block;border-radius:6px}\ntd.idc{white-space:nowrap;font-size:12px}\n.ok1{display:inline-block;font-size:10.5px;background:var(--aqT);border-radius:5px;padding:0 5px;margin-left:4px}\n.pdfhost{position:fixed;left:-20000px;top:0;background:#fff;color:#000}\n@media(max-width:600px){.row3{grid-template-columns:minmax(0,1fr)}.sp2{grid-column:auto}.wrow{grid-template-columns:minmax(0,1fr) auto}}\n.mini.pr{display:inline-flex;align-items:center;gap:4px;background:var(--aqT);border-color:#3fcfb6}\n.mini.pr svg,.rbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\n.rbox{width:min(780px,100%)}\n.rfile{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--liT);border-radius:12px;padding:10px 12px}\n.rfile b{font-weight:600}.rfile .em{color:var(--mute);font-size:13px}\n.rlist{display:grid;gap:6px;max-height:52vh;overflow:auto;padding-right:2px}\n.ritem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}\n.ritem.per{border-left:5px solid var(--per)}.ritem.yin{border-left:5px solid var(--yin)}.ritem.etc{border-left:5px solid var(--pu)}\n.ritem .dt{font:500 13px Mitr,sans-serif;white-space:nowrap}\n.ritem .b2{grid-column:2/4;font-size:12.5px;color:var(--mute)}\n.ritem .in{font-size:11px;background:var(--mi);border-radius:5px;padding:0 6px;margin-left:4px}\n.rbtn{display:inline-flex;align-items:center;gap:5px;border:0;background:var(--pu);color:#fff;border-radius:9px;padding:6px 12px;font:500 13px Mitr,sans-serif;cursor:pointer;min-height:34px}\n.rbtn:disabled{opacity:.45;cursor:default}\n.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink)}\n.chk input{min-height:auto;width:18px;height:18px}\n.note{font-size:12.5px;color:var(--mute);margin:8px 0 0}\n.foot{font-size:13px;color:var(--mute)}\n[hidden]{display:none!important}\n.dlg{position:fixed;inset:0;background:rgb(20 10 40/.45);display:none;place-items:center;padding:16px;z-index:9}\n.dlg.on{display:grid}\n.box{background:#fff;border-radius:16px;padding:20px;width:min(520px,100%);max-height:calc(100% - 20px);overflow:auto;display:grid;gap:12px;border-top:6px solid var(--pu)}\n.box h2{margin:0;font-size:22px}\n.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}\nlabel{display:grid;gap:4px;font-size:13px;color:var(--mute)}\n.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:4px}\n.btn{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:7px 16px;font:inherit;cursor:pointer;min-height:40px}\n.btn.pri{background:var(--pu);border-color:var(--pu);color:#fff}\n.btn.del{color:var(--warn)}\n.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:9px 14px;display:none;gap:12px;align-items:center;z-index:10;max-width:calc(100% - 32px)}\n.toast.on{display:flex}\n.toast button{all:unset;cursor:pointer;font-weight:600;color:var(--mi)}\n@media(max-width:900px){.statsg{grid-template-columns:minmax(0,1fr)}}\n@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.add{margin-left:0}.tab.fl{margin-left:0}.row2{grid-template-columns:minmax(0,1fr)}\n .dir thead{display:none}.dir tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 8px;padding:8px 4px;border-bottom:1px solid var(--line)}.dir td{border:0;padding:2px 4px;background:none!important}.dir td.nm,.dir td.acts2{grid-column:1/-1}.dir td.acts2{text-align:left}}\n@media(prefers-reduced-motion:no-preference){.top svg.sky>svg{animation:tw 3.2s ease-in-out infinite alternate}.top svg.sky>svg:nth-child(3n){animation-delay:1.1s}.top svg.sky>svg:nth-child(3n+1){animation-delay:2s}@keyframes tw{from{opacity:.35}to{opacity:1}}}\n";
+const ART_BODY = "\n<svg width=\"0\" height=\"0\" style=\"position:absolute\"><defs><path id=\"star\" d=\"M12 1.5l2.7 6.6 7.1.6-5.4 4.6 1.7 7-6.1-3.8-6.1 3.8 1.7-7L2.2 8.7l7.1-.6z\"/><path id=\"spark\" d=\"M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0z\"/></defs></svg>\n<header class=\"band top\">\n <svg class=\"sky\" id=\"sky\" aria-hidden=\"true\"></svg>\n <div class=\"wrap\">\n  <div><h1>Freelance Cameraman Queue</h1>\n  <p class=\"sub\">Perspective · ยินดี — เลือกทีมงานแต่ละเทป ปกติคิวละ 4 pax</p></div>\n  <div class=\"sync\" id=\"sync\"><i></i><span>กำลังเชื่อมข้อมูลร่วม…</span></div>\n </div>\n <div class=\"wrap\"><div class=\"tabs\" id=\"tabs\" role=\"tablist\"></div></div>\n</header>\n<div id=\"qView\">\n<section class=\"band ctl\" style=\"padding-bottom:6px\"><div class=\"wrap\">\n <button class=\"chip\" data-f=\"all\" aria-pressed=\"true\">ทั้งหมด</button>\n <button class=\"chip\" data-f=\"per\" aria-pressed=\"false\">Perspective</button>\n <button class=\"chip\" data-f=\"yin\" aria-pressed=\"false\">ยินดี</button>\n <button class=\"chip\" data-f=\"etc\" aria-pressed=\"false\">อื่น ๆ</button>\n <input id=\"q\" type=\"search\" placeholder=\"ค้นหาแขกรับเชิญ จังหวัด ชื่อทีมงาน…\" aria-label=\"ค้นหา\">\n <button class=\"add\" id=\"addBtn\">+ เพิ่มคิว</button>\n</div></section>\n<main class=\"band\" style=\"padding-top:10px\"><div class=\"wrap\" id=\"list\"></div></main>\n<section class=\"band\" style=\"padding-top:0\"><div class=\"wrap card\"><h2><svg><use href=\"#star\"/></svg><span id=\"stT\">สถิติ</span></h2>\n <div class=\"statsg\"><div class=\"figs\" id=\"figs\"></div><div class=\"ppl\" id=\"ppl\"></div></div></div></section>\n</div>\n<section class=\"band\" id=\"fView\" hidden><div class=\"wrap card\"><h2><svg><use href=\"#spark\"/></svg>ข้อมูล Freelance · ติดต่อและโอนเงิน<button class=\"exp\" id=\"expBtn\" type=\"button\" hidden>ส่งออกฐานข้อมูล (JSON)</button></h2>\n <div class=\"dtop\" id=\"roleChips\"></div>\n <div class=\"scroll\" style=\"border:0;border-radius:0\"><table class=\"dir\"><thead><tr><th>ชื่อเล่น</th><th>ชื่อ-นามสกุล (ไทย)</th><th>ชื่อ-นามสกุล (อังกฤษ)</th><th>หน้าที่</th><th>เบอร์โทร</th><th>ธนาคาร</th><th>เลขบัญชี</th><th>บัตรประชาชน</th><th></th></tr></thead><tbody id=\"dir\"></tbody></table></div>\n <p class=\"note\" id=\"dirNote\">ข้อมูลติดต่อ บัญชี และบัตรประชาชนเห็นเฉพาะเจ้าของตาราง · ตากล้องและผู้ช่วยที่เพิ่มที่นี่จะขึ้นใน drop-down ของตารางคิวทันที</p></div></section>\n<footer class=\"band foot\"><div class=\"wrap\">ข้อมูลเก่ายกมาจากไฟล์ ตารางงานตากล้อง.xlsx (ม.ค. 2566 – ธ.ค. 2569) · ปกติ Perspective ใช้ตากล้อง 3 + ผู้ช่วย 1 และ ยินดี ใช้ตากล้อง 2 + ผู้ช่วย 2 แต่เลือกเพิ่มได้ทุกช่อง (ช่องเส้นประ = ช่องเสริม) · ปุ่มท้ายเทป: คลิก 1 ครั้ง = Confirmed, 2 ครั้ง = Canceled, 3 ครั้ง = กลับไปเลือกใหม่ · คิวที่ Confirmed หรือ Canceled จะแก้ทีมงานและรายละเอียดไม่ได้ (ช่อง Remark ยังเขียนได้เสมอ)</div></footer>\n\n<div class=\"dlg\" id=\"dlg\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dlgT\"><form class=\"box\" id=\"frm\">\n <h2 id=\"dlgT\">เพิ่มคิว</h2>\n <div class=\"row2\"><label>วันที่<input type=\"date\" id=\"fD\" required></label><label>ถึงวันที่ (ถ้าหลายวัน)<input type=\"date\" id=\"fE\"></label></div>\n <label>รายการ<select id=\"fP\"><option value=\"per\">Perspective (ปกติกล้อง 3 + ผช. 1)</option><option value=\"yin\">ยินดี (ปกติกล้อง 2 + ผช. 2)</option><option value=\"etc\">อื่น ๆ</option></select></label>\n <label>ตอน (แขกรับเชิญ / สถานที่ / รายละเอียด)<input id=\"fT\" required placeholder=\"คุณ… จ.…\"></label>\n <label>Job Code<input id=\"fJ\" placeholder=\"เช่น PER-2569-117\" autocomplete=\"off\"></label>\n <div class=\"acts\"><button type=\"button\" class=\"btn del\" id=\"delBtn\">ลบคิว</button><span style=\"display:flex;gap:10px\"><button type=\"button\" class=\"btn\" id=\"cancelBtn\">ปิด</button><button class=\"btn pri\">บันทึก</button></span></div>\n</form></div>\n<div class=\"toast\" id=\"toast\"><span id=\"toastT\"></span><button id=\"undoBtn\">เลิกทำ</button></div>\n<div class=\"dlg\" id=\"rdlg\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"rT\"><div class=\"box rbox\">\n <h2 id=\"rT\">ใบแทนใบเสร็จรับเงิน</h2>\n <div class=\"rfile\"><span id=\"rFile\"></span><label class=\"mini up\"><span id=\"rUpL\">เพิ่มฟอร์ม</span><input type=\"file\" id=\"rUp\" accept=\".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document\" hidden></label></div>\n <div class=\"rwarn\" id=\"rWarn\" hidden></div>\n <label class=\"chk\"><input type=\"checkbox\" id=\"rMine\" checked> แสดงเฉพาะเทปที่คนนี้อยู่ในทีม</label>\n <div class=\"rlist\" id=\"rList\"></div>\n <h3 class=\"rh\">เอกสารรับรองหัก ณ ที่จ่าย</h3>\n <div class=\"wht\" id=\"rWht\"></div>\n <p class=\"note\" style=\"margin:0\">Print จะได้ไฟล์ PDF ที่เติมชื่อ เลขบัตร ที่อยู่ รายการ ภาษี Job Code และรูปบัตรให้แล้ว เปิดไฟล์แล้วสั่งพิมพ์ได้ทันที (หน้านี้ส่งไปเครื่องพิมพ์โดยตรงไม่ได้) · ปุ่ม Word ได้ไฟล์ .docx ไว้แก้ต่อ</p>\n <div class=\"acts\"><span></span><button type=\"button\" class=\"btn\" id=\"rClose\">ปิด</button></div>\n</div></div>\n<div class=\"dlg\" id=\"pdlg\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"pT\"><form class=\"box pbox\" id=\"pfrm\">\n <h2 id=\"pT\">ข้อมูลฟรีแลนซ์</h2>\n <div class=\"row3\"><label>ชื่อเล่น<input id=\"dN\" required></label><label>หน้าที่<select id=\"dR\"></select></label><label>เบอร์โทร<input id=\"dP\" inputmode=\"tel\" placeholder=\"08x-xxx-xxxx\"></label></div>\n <div class=\"row3\"><label>คำนำหน้า<select id=\"dTi\"><option value=\"\">—</option><option>นาย</option><option>นาง</option><option>นางสาว</option></select></label><label class=\"sp2\">ชื่อ-นามสกุล (ไทย)<input id=\"dTh\" placeholder=\"ชื่อ นามสกุล\"></label></div>\n <label>ชื่อ-นามสกุล (อังกฤษ)<input id=\"dEn\" placeholder=\"Name Surname\"></label>\n <div class=\"row2\"><label>ธนาคาร<input id=\"dB\"></label><label>เลขบัญชี<input id=\"dA\" inputmode=\"numeric\"></label></div>\n <label>เลขที่บัตรประจำตัวประชาชน<input id=\"dId\" inputmode=\"numeric\" placeholder=\"1 2345 67890 12 3\"></label>\n <label>ที่อยู่<textarea id=\"dAd\" rows=\"2\" placeholder=\"บ้านเลขที่ ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด รหัสไปรษณีย์\"></textarea></label>\n <div class=\"idrow\"><div class=\"idprev\" id=\"dImgP\"></div><label class=\"mini up\"><span id=\"dImgL\">เพิ่มรูปบัตรประชาชน</span><input type=\"file\" id=\"dImg\" accept=\"image/*\" hidden></label></div>\n <div class=\"acts\"><span></span><span style=\"display:flex;gap:10px\"><button type=\"button\" class=\"btn\" id=\"pCancel\">ยกเลิก</button><button class=\"btn pri\" id=\"dSave\">บันทึก</button></span></div>\n</form></div>\n\n<script type=\"text/plain\" id=\"seed\">\n# history is loaded from the channel (archive records), never kept in this file\n</script>\n";
+/* The artifact's own code, unchanged. Its page globals are handed in: see mountQueue. */
+function runArtifact(document, window, location, scrollTo) {
 
+{
+const ROLES={cam:"ตากล้อง",ast:"ผู้ช่วย",mu:"ช่างแต่งหน้า",van:"รถตู้"},RORD=["cam","ast","mu","van"];
+const DEFP=[["บาส","cam"],["ฟัน","cam"],["แบงค์","cam"],["ป่าน","cam"],["โบ๊ท","cam"],["นัท","cam"],["แบงค์นอก","cam","แบงค์ (นอก)"],["ก็อต","ast"],["บิ๊ก","ast"],["เบส","ast"],["บอส","ast"],["ซุป","ast"]];
+const DEFCAM=DEFP.filter(p=>p[1]=="cam").map(p=>p[0]);
+const DK={"บาส":"bas","ฟัน":"fun","แบงค์":"bank","ป่าน":"parn","โบ๊ท":"boat","นัท":"nat","แบงค์นอก":"bankx","ก็อต":"got","บิ๊ก":"big","เบส":"best","บอส":"boss","ซุป":"soup"},KD=Object.fromEntries(Object.entries(DK).map(([a,b])=>[b,a]));const dk=id=>DK[id]||id,fk=k=>KD[k]||k;
+const NEED={per:[3,1],yin:[2,2],etc:[3,1]};
+const CUT="2026-12-10";
+const MON=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+const MS=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],WD=["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const now=new Date(),TODAY=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+{let s=7,h="";const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<28;i++){const x=(r()*100).toFixed(1),y=(r()*100).toFixed(1),z=(6+r()*14).toFixed(0),c=["#41FFA7","#ffffff","#73f5db","#d5afe0","#FF7E00"][i%5];h+=`<svg x="${x}%" y="${y}%" width="${z}" height="${z}" viewBox="0 0 24 24" overflow="visible"><use href="${i%3?"#spark":"#star"}" fill="${c}" opacity=".85"/></svg>`}$("sky").innerHTML=h}
+/* people: public roster (names, roles) + private contact details */
+let pOver={},crew={},P={},blobs={tpl:{},idc:{},wht:{}};
+const mergeP=()=>{P={};DEFP.forEach(([id,role,name],i)=>P[id]={id,name:name||id,role,ord:i});
+ for(const id in pOver){const o=pOver[id];P[id]={...(P[id]||{ord:1e3}),...o,id,name:o.name||(P[id]&&P[id].name)||id,role:ROLES[o.role]?o.role:((P[id]&&P[id].role)||"cam")}}};
+const lb=v=>(P[v]&&P[v].name)||v;
+const pool=role=>Object.values(P).filter(p=>p.role==role&&!p.del).sort((a,b)=>a.ord-b.ord);
+const toSlots=c=>{const cam=[],ast=[];(c||[]).forEach(n=>(DEFCAM.includes(n)?cam:ast).push(n));return{cam,ast}};
+const seed={};let k=0;
+for(const l of $("seed").textContent.split("\n")){
+ const s=l.trim();if(!s||s[0]=="#")continue;
+ const p=s.split("|"),m=p[0].match(/^(\d{4})-(\d\d)-(\d\d)(?:\.\.(\d\d))?$/);if(!m)continue;
+ const y=+m[1]-543,d=`${y}-${m[2]}-${m[3]}`,e=m[4]?`${y}-${m[2]}-${m[4]}`:"";
+ let t=p[1].trim(),pg="etc";
+ if(/^per\b/i.test(t)){pg="per";t=t.replace(/^per\.?\s*(\+\s*)?(เทป\s*)?/i,"")}
+ else if(/^(trip\s+)?(yin|ยินดี)/i.test(t)){const tr=/^trip/i.test(t);pg="yin";t=t.replace(/^(trip\s+)?(yin|ยินดีที่ได้รู้จัก|ยินดี)\s*(เทป|ตอน)?\s*:?\s*/i,"");if(tr)t="ทริป · "+t}
+ let n=(p[3]||"").trim(),x=false;if(n.startsWith("ยกเลิก")){x=true;n=n.slice(6).replace(/^[\s·]+/,"")}
+ const id="s"+(k++),sl=toSlots((p[2]||"").split(",").filter(Boolean));
+ seed[id]={id,d,e,p:pg,t:t||p[1],cam:sl.cam,ast:sl.ast,r:n,x,ok:!x&&d<CUT};
+}
+const norm=(id,o)=>{const sl=o.cam||o.ast?{cam:[...(o.cam||[])],ast:[...(o.ast||[])]}:toSlots(o.c);const x=!!o.x;
+ return{id,d:o.d||"",e:o.e||"",p:NEED[o.p]?o.p:"etc",t:o.t||"",j:o.j||"",cam:sl.cam,ast:sl.ast,r:o.r??o.n??"",x,ok:!x&&(o.ok??((o.d||"")<CUT))}};
+let over={},rows=[],db=null,ready=false,year=null,view="q",filt="all",rfilt="all",q="",editId=null,undo=null,dirEdit=null,own=false;
+const merge=()=>{const all={...seed};for(const id in over){const o=over[id];if(o.del)delete all[id];else all[id]=norm(id,o)}
+ rows=Object.values(all).filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.d)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(a.id<b.id?1:-1))};
+const be=r=>+r.d.slice(0,4)+543;
+const years=()=>[...new Set(rows.map(be))].sort((a,b)=>b-a);
+const people=r=>[...r.cam,...r.ast].filter(Boolean);
+const locked=r=>r.ok||r.x;
+const fmtD=r=>{const [y,m,d]=r.d.split("-").map(Number),w=WD[new Date(y,m-1,d).getDay()];
+ if(r.e){const ed=+r.e.slice(8,10),em=+r.e.slice(5,7);return `${d}${em!=m?" "+MS[m-1]:""}–${ed} ${MS[em-1]}<small>หลายวัน</small>`}
+ return `${d} ${MS[m-1]}<small>${w}</small>`};
+function status(t,c){const s=$("sync");s.className="sync "+(c||"");s.lastElementChild.textContent=t}
+function renderTabs(){const ys=years(),cy=+TODAY.slice(0,4)+543;if(!ys.includes(year))year=ys.includes(cy)?cy:ys[0];
+ $("tabs").innerHTML=ys.map(y=>`<button class="tab" role="tab" data-y="${y}" aria-selected="${view=="q"&&y==year}">${y}</button>`).join("")
+  +`<button class="tab fl" role="tab" data-v="f" aria-selected="${view=="f"}"><svg viewBox="0 0 24 24"><use href="#star"/></svg>ข้อมูล Freelance</button>`}
+function renderStats(yr){const live=yr.filter(r=>!r.x),full=live.filter(r=>people(r).length>=4).length;
+ $("stT").textContent="สถิติปี "+year;
+ $("figs").innerHTML=[[live.length,"คิวทั้งหมด"],[live.filter(r=>r.p=="per").length,"Perspective"],[live.filter(r=>r.p=="yin").length,"ยินดี"],[live.length?Math.round(full/live.length*100)+"%":"–","ครบ 4 pax"]]
+  .map(([n,l])=>`<div class="fig1"><div class="num">${n}</div><span>${l}</span></div>`).join("");
+ const cnt=id=>live.filter(r=>people(r).includes(id)).length,chips=(l,a)=>l.map(p=>{const v=cnt(p.id);return `<span class="pc${a?" a":""}${v?"":" z"}">${esc(p.name)}<em>${v}</em></span>`}).join("");
+ $("ppl").innerHTML=`<b>ตากล้อง</b>${chips(pool("cam"))}<span class="br"></span><b>ผู้ช่วยตากล้อง</b>${chips(pool("ast"),1)}`}
+const roleSel=(v,id)=>`<select id="${id}" aria-label="หน้าที่">${RORD.map(r=>`<option value="${r}" ${r==v?"selected":""}>${ROLES[r]}</option>`).join("")}</select>`;
+function renderDir(){
+ $("roleChips").innerHTML=[["all","ทั้งหมด"],...RORD.map(r=>[r,ROLES[r]])].map(([r,l])=>`<button class="chip" data-rf="${r}" aria-pressed="${rfilt==r}">${l}</button>`).join("")+(own?`<button class="add" data-dadd>+ เพิ่มฟรีแลนซ์</button>`:"");
+ const list=Object.values(P).filter(p=>!p.del&&(rfilt=="all"||p.role==rfilt)).sort((a,b)=>RORD.indexOf(a.role)-RORD.indexOf(b.role)||a.ord-b.ord);
+ const v=x=>x?esc(x):'<span class="em">–</span>';
+ const h=list.map(p=>{const c=crew[p.id]||{},img=blobs.idc[dk(p.id)];
+  return `<tr><td class="nm">${esc(p.name)}</td><td>${c.th?esc((c.ti||"")+c.th):v("")}</td><td>${v(c.en)}</td><td><span class="role ${p.role}">${ROLES[p.role]}</span></td><td>${v(c.phone)}</td><td>${v(c.bank)}</td><td>${v(c.acct)}${c.acct?` <button class="ico" data-copy="${esc(c.acct)}" title="คัดลอกเลขบัญชี" aria-label="คัดลอกเลขบัญชี">${ICO.copy}</button>`:""}</td><td class="idc">${v(c.idno)}${c.addr?`<span class="ok1" title="${esc(c.addr)}">ที่อยู่</span>`:""}${img?'<span class="ok1">รูปบัตร</span>':""}</td><td class="acts2">${own?`<button class="mini pr" data-rcpt="${esc(p.id)}" title="ใบเสร็จและหนังสือรับรองหัก ณ ที่จ่าย" aria-label="ใบเสร็จ ${esc(p.name)}">${PRN}ใบเสร็จ</button> <button class="ico" data-dedit="${esc(p.id)}" title="แก้ไข" aria-label="แก้ไข ${esc(p.name)}">${ICO.edit}</button><button class="ico del" data-ddel="${esc(p.id)}" title="ลบ" aria-label="ลบ ${esc(p.name)}">${ICO.del}</button>`:""}</td></tr>`}).join("");
+ $("dir").innerHTML=h||`<tr><td colspan="9" class="em">ยังไม่มีรายชื่อในหมวดนี้</td></tr>`}
+const ICO={copy:'<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',edit:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>',del:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>'};
+const STAR='<svg viewBox="0 0 24 24"><use href="#star"/></svg>';
+function render(){renderTabs();
+ $("qView").hidden=view!="q";$("fView").hidden=view!="f";if(view=="f"){renderDir();return}
+ const yr=rows.filter(r=>be(r)==year);renderStats(yr);
+ const ql=q.trim().toLowerCase();
+ const vis=yr.filter(r=>(filt=="all"||r.p==filt)&&(!ql||(r.t+" "+(r.j||"")+" "+r.r+" "+people(r).map(lb).join(" ")).toLowerCase().includes(ql)));
+ const nextId=([...rows].reverse().find(r=>r.d>=TODAY&&!r.x)||{}).id;
+ const head=`<thead><tr><th>วันที่</th><th style="text-align:left">รายการ / ตอน</th><th>Job Code</th><th class="c">ตากล้อง 1</th><th class="c">ตากล้อง 2</th><th class="c">ตากล้อง 3</th><th class="a">ผู้ช่วย 1</th><th class="a">ผู้ช่วย 2</th><th>4 pax</th><th>Confirm</th><th>Remark</th></tr></thead>`;
+ const sel=(r,kind,i)=>{const v=r[kind][i]||"",need=NEED[r.p][kind=="cam"?0:1],cls=`s${kind=="ast"?" a":""}`;
+  if(locked(r)||!own)return `<td class="${cls}">${v?`<span class="who">${esc(lb(v))}</span>`:'<span class="off">–</span>'}</td>`;
+  const pl=pool(kind).map(p=>p.id),taken=people(r),opts=[...pl,...(v&&!pl.includes(v)?[v]:[])];
+  return `<td class="${cls}"><select data-id="${esc(r.id)}" data-k="${kind}" data-i="${i}" class="${v?"set":""}${i>=need?" xtra":""}" aria-label="${kind=="cam"?"ตากล้อง":"ผู้ช่วย"} ${i+1}${i>=need?" (ช่องเสริม)":""}"><option value="">—</option>${opts.map(n=>`<option value="${esc(n)}" ${n==v?"selected":""} ${n!=v&&taken.includes(n)?"disabled":""}>${esc(lb(n))}</option>`).join("")}</select></td>`};
+ const tr=r=>{const c=people(r).length,st=r.x?"x":r.ok?"ok":"",tot=Math.max(4,c);
+  return `<tr class="${r.p}${r.x?" x":""}${r.id==nextId?" next":""}"><td class="date">${fmtD(r)}</td>
+  <td class="det"><button data-ed="${esc(r.id)}" title="${locked(r)?"กดปุ่มท้ายเทปจนกลับเป็น Confirm ก่อนจึงแก้ไขได้":"แก้ไขรายละเอียด"}"><span class="t"><span class="pg ${r.p}">${r.p=="per"?"PER":r.p=="yin"?"ยินดี":"อื่น ๆ"}</span>${esc(r.t)}</span>${r.x?'<span class="tag c">ยกเลิก</span>':""}${r.id==nextId?'<span class="tag">คิวถัดไป</span>':""}</button></td>
+  <td class="jc">${own?`<input data-jc="${esc(r.id)}" value="${esc(r.j||"")}" placeholder="+" class="${r.j?"on":""}" aria-label="Job Code">`:r.j?`<span class="jcb">${esc(r.j)}</span>`:""}</td>
+  ${[0,1,2].map(i=>sel(r,"cam",i)).join("")}${[0,1].map(i=>sel(r,"ast",i)).join("")}
+  <td class="pax"><span class="stars" title="${c} คน${c>4?" (เกิน "+(c-4)+")":""}" aria-label="${c} คน">${Array.from({length:tot},(_,i)=>STAR.replace("<svg",`<svg class="${i<c?"on":""}${i>=4?" ex":""}"`)).join("")}</span></td>
+  <td class="ok"><button class="okb ${st}" data-ok="${esc(r.id)}" ${own?"":"disabled"} title="คลิกเพื่อเปลี่ยน: Confirm → Confirmed → Canceled → Confirm">${STAR}${st=="ok"?"Confirmed":st=="x"?"Canceled":"Confirm"}</button></td>
+  <td class="rm"><input data-rm="${esc(r.id)}" value="${esc(r.r)}" placeholder="-" aria-label="Remark" ${own?"":"readonly"}></td></tr>`};
+ const byM={};vis.forEach(r=>(byM[+r.d.slice(5,7)]??=[]).push(r));
+ const ms=Object.keys(byM).map(Number).sort((a,b)=>b-a);
+ $("list").innerHTML=ms.length?ms.map(m=>{const l=byM[m],live=l.filter(r=>!r.x);
+  return `<section class="month"><h2><span class="mn">${MON[m-1]} ${year}</span><small>${live.length} คิว · ครบ 4 pax ${live.filter(r=>people(r).length>=4).length} · Confirmed ${l.filter(r=>r.ok).length}${l.some(r=>r.x)?" · Canceled "+l.filter(r=>r.x).length:""}</small></h2><div class="scroll"><table class="bk">${head}<tbody>${l.map(tr).join("")}</tbody></table></div></section>`}).join("")
+  :`<div class="empty">ไม่มีคิวที่ตรงกับตัวกรองในปี ${year}</div>`}
+function toast(t,u){undo=u||null;$("toastT").textContent=t;$("undoBtn").style.display=u?"":"none";const el=$("toast");el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),5000)}
+async function save(r,prev,msg,keep){over[r.id]=r;merge();if(!keep)render();
+ if(msg)toast(msg,prev?()=>save(prev,null,"เลิกทำแล้ว"):null);
+ if(!db){status("ยังไม่ได้บันทึก (เปิดผ่าน claude.ai เพื่อบันทึกร่วมกัน)","bad");return}
+ status("กำลังบันทึก…");
+ try{const {id,...data}=r;await db.doc("shoots/"+id).set(data);status("บันทึกแล้ว · ข้อมูลร่วมกันทุกคน","ok")}
+ catch(e){status("บันทึกไม่สำเร็จ ลองอีกครั้ง","bad")}}
+const find=id=>rows.find(r=>r.id==id);
+const copy=r=>({id:r.id,d:r.d,e:r.e||"",p:r.p,t:r.t,j:r.j||"",cam:[...r.cam],ast:[...r.ast],r:r.r||"",x:!!r.x,ok:!!r.ok});
+const guard=()=>{if(!own){toast("ดูได้อย่างเดียว · แก้ไขได้เฉพาะเจ้าของตาราง");return false}if(db&&!ready){toast("รอโหลดข้อมูลล่าสุดสักครู่…");return false}return true};
+document.addEventListener("change",e=>{const s=e.target.closest("select[data-k]");if(!s)return;if(!guard()){render();return}
+ const r=find(s.dataset.id);if(!r||locked(r)){render();return}const prev=copy(r),nr=copy(r),k=s.dataset.k,i=+s.dataset.i;
+ const arr=nr[k];while(arr.length<i)arr.push("");arr[i]=s.value;nr[k]=arr.map(x=>x||"");while(nr[k].length&&!nr[k][nr[k].length-1])nr[k].pop();
+ const c=people(nr).length;save(nr,prev,`${s.value?lb(s.value)+" ไปเทปนี้":"ลบชื่อออกแล้ว"} (${c} คน${c>4?" · เกิน "+(c-4):""})`)});
+document.addEventListener("focusout",e=>{const i=e.target.closest("input[data-rm]");if(!i)return;const r=find(i.dataset.rm);if(!r||(r.r||"")==i.value.trim())return;if(!guard())return;
+ const nr=copy(r);nr.r=i.value.trim();save(nr,copy(r),"บันทึก Remark แล้ว",true)});
+document.addEventListener("focusout",e=>{const i=e.target.closest("input[data-jc]");if(!i)return;const r=find(i.dataset.jc),v=i.value.trim();if(!r||(r.j||"")==v)return;if(!guard()){i.value=r.j||"";return}
+ const nr=copy(r);nr.j=v;i.classList.toggle("on",!!v);save(nr,copy(r),v?"บันทึก Job Code แล้ว":"ลบ Job Code แล้ว",true)});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.matches("input[data-rm],input[data-jc]"))e.target.blur();if(e.key=="Escape"){closeDlg();$("rdlg").classList.remove("on");if($("pdlg").classList.contains("on"))closePerson()}});
+async function putPerson(id,p,c){pOver[id]=p;if(c)crew[id]=c;mergeP();render();
+ if(!db){toast("ยังไม่ได้บันทึก (เปิดผ่าน claude.ai)");return false}
+ try{await db.doc("people/"+dk(id)).set(p);if(c)await db.doc("crew/"+dk(id)).set(c);return true}catch(e){toast("บันทึกไม่สำเร็จ · "+((e&&e.message)||"ลองอีกครั้ง"));return false}}
+document.addEventListener("click",e=>{
+ const ok=e.target.closest("[data-ok]");if(ok){if(!guard())return;const r=find(ok.dataset.ok);if(!r)return;const nr=copy(r);
+  if(!r.ok&&!r.x){nr.ok=true;nr.x=false}else if(r.ok){nr.ok=false;nr.x=true}else{nr.ok=false;nr.x=false}
+  save(nr,copy(r),nr.ok?"Confirmed แล้ว · ล็อกทีมงานคิวนี้":nr.x?"Canceled · ยกเลิกเทปนี้แล้ว":"กลับไปเลือกใหม่ได้แล้ว");return}
+ const ed=e.target.closest("[data-ed]");if(ed){const r=find(ed.dataset.ed);if(r&&locked(r)){toast("คิวนี้ล็อกอยู่ · กดปุ่มท้ายเทปจนกลับเป็น Confirm ก่อนจึงแก้ไขได้");return}openDlg(ed.dataset.ed);return}
+ const tb=e.target.closest(".tab");if(tb){if(tb.dataset.v=="f"){view="f";location.hash="freelance"}else{view="q";year=+tb.dataset.y;location.hash="y"+year}render();scrollTo(0,0);return}
+ const ch=e.target.closest(".chip[data-f]");if(ch){filt=ch.dataset.f;document.querySelectorAll(".chip[data-f]").forEach(b=>b.setAttribute("aria-pressed",b==ch));render();return}
+ const rf=e.target.closest("[data-rf]");if(rf){rfilt=rf.dataset.rf;renderDir();return}
+ const cp=e.target.closest("[data-copy]");if(cp){navigator.clipboard?.writeText(cp.dataset.copy).then(()=>toast("คัดลอกเลขบัญชีแล้ว"),()=>toast("คัดลอกไม่ได้ · กดค้างที่เลขเพื่อคัดลอก"));return}
+ if(e.target.closest("[data-dadd]")){openPerson("new");return}
+ const de=e.target.closest("[data-dedit]");if(de){$("rdlg").classList.remove("on");openPerson(de.dataset.dedit);return}
+ const rc=e.target.closest("[data-rcpt]");if(rc){openRcpt(rc.dataset.rcpt);return}
+ const dd=e.target.closest("[data-ddel]");if(dd){const id=dd.dataset.ddel,p=P[id];if(!p)return;
+  if(dd.dataset.sure!=="1"){dd.dataset.sure="1";dd.classList.add("sure");dd.textContent="ยืนยันลบ?";setTimeout(()=>{if(dd.isConnected){dd.dataset.sure="";dd.classList.remove("sure");dd.innerHTML=ICO.del}},3000);return}
+  const prev={name:p.name,role:p.role,ord:p.ord};putPerson(id,{...prev,del:true}).then(()=>toast("ลบ "+p.name+" ออกจากรายชื่อแล้ว",()=>putPerson(id,prev)));return}
+});
+$("q").addEventListener("input",e=>{q=e.target.value;render()});
+$("undoBtn").addEventListener("click",()=>{const u=undo;undo=null;$("toast").classList.remove("on");if(u)u()});
+function openDlg(id){if(!guard())return;editId=id;const r=id?find(id):null;
+ $("dlgT").textContent=r?"แก้ไขคิว":"เพิ่มคิว";$("delBtn").style.display=r?"":"none";$("delBtn").textContent="ลบคิว";delete $("delBtn").dataset.sure;
+ $("fD").value=r?r.d:TODAY;$("fE").value=r?r.e||"":"";$("fP").value=r?r.p:"per";$("fT").value=r?r.t:"";$("fJ").value=r?r.j||"":"";
+ $("dlg").classList.add("on");$("fT").focus()}
+function closeDlg(){$("dlg").classList.remove("on")}
+$("cancelBtn").onclick=closeDlg;$("addBtn").onclick=()=>openDlg(null);
+$("dlg").addEventListener("click",e=>{if(e.target==$("dlg"))closeDlg()});
+$("frm").addEventListener("submit",e=>{e.preventDefault();const old=editId?find(editId):null;
+ const r={...(old?copy(old):{cam:[],ast:[],r:"",ok:false,x:false}),id:editId||"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d:$("fD").value,e:$("fE").value>$("fD").value?$("fE").value:"",p:$("fP").value,t:$("fT").value.trim(),j:$("fJ").value.trim()};
+ if(!r.d||!r.t)return;closeDlg();year=be(r);save(r,old?copy(old):null,old?"แก้ไขคิวแล้ว":"เพิ่มคิวแล้ว")});
+$("delBtn").addEventListener("click",()=>{const b=$("delBtn");if(!b.dataset.sure){b.dataset.sure=1;b.textContent="กดอีกครั้งเพื่อลบ";return}
+ const r=find(editId);closeDlg();if(r)save({...copy(r),del:true},copy(r),"ลบคิวแล้ว")});
+const fromHash=()=>{const h=location.hash;if(h=="#freelance"){view="f";return true}const y=+(h.match(/^#y(\d{4})$/)||[])[1];if(y){view="q";year=y;return true}return false};
+fromHash();
+addEventListener("hashchange",()=>{if(fromHash())render()});
+mergeP();merge();render();
+/* receipts: one master Word form for everyone, filled per person + shoot, rendered to PDF */
+const PRN='<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>';
+const RTXT={cam:"ตากล้อง",ast:"ผู้ช่วยตากล้อง",mu:"ช่างแต่งหน้า",van:"รถตู้"};
+const WHTQ=[["1","1 คิว"],["15","1.5 คิว"]];
+let bcache={},rPid=null,dl=null;
+const b2Text=(p,r)=>`ค่าจ้าง${RTXT[p.role]||ROLES[p.role]||""} ${r.p=="per"?"รายการ Perspective ตอน ":r.p=="yin"?"รายการยินดี ตอน ":""}${r.t}`.replace(/\s+/g," ").trim();
+const b3Text=p=>p.role=="van"?"หักภาษี 1%":"หักภาษี 3%";
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+const toB64=buf=>{const u=buf instanceof Uint8Array?buf:new Uint8Array(buf);let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const fmtId=s=>{const d=String(s||"").replace(/\D/g,"");return d.length==13?`${d[0]} ${d.slice(1,5)} ${d.slice(5,10)} ${d.slice(10,12)} ${d[12]}`:String(s||"").trim()};
+const master=()=>blobs.tpl.master?"master":null;
+async function putBlob(coll,key,u8,meta,prog){const b64=toB64(u8),ver=Date.now().toString(36);let SZ=500000,n=0;
+ for(;;){n=Math.ceil(b64.length/SZ);try{for(let i=0;i<n;i++){prog&&prog(i+1,n);await db.doc(`${coll}part/${key}-${ver}-${i}`).set({d:b64.slice(i*SZ,(i+1)*SZ)})}break}catch(e){if(SZ<=60000)throw e;SZ=Math.floor(SZ/2)}}
+ const old=blobs[coll][key];await db.doc(`${coll}/${key}`).set({...meta,parts:n,ver,at:new Date().toISOString()});bcache[coll+key+ver]=b64;
+ blobs[coll][key]={...meta,parts:n,ver};
+ if(old&&old.ver&&old.ver!=ver)for(let i=0;i<old.parts;i++)db.doc(`${coll}part/${key}-${old.ver}-${i}`).delete().catch(()=>{})}
+async function getBlob(coll,key){const t=blobs[coll][key];if(!t)throw new Error("ยังไม่มีไฟล์");const ck=coll+key+t.ver;if(bcache[ck])return bcache[ck];
+ let s="";for(let i=0;i<t.parts;i++){const sn=await db.doc(`${coll}part/${key}-${t.ver}-${i}`).get();if(!sn.exists)throw new Error("ไฟล์ไม่ครบ ลองอัปโหลดใหม่");s+=sn.data().d}
+ return bcache[ck]=s}
+async function shrinkImg(file){let bmp;try{bmp=await createImageBitmap(file)}catch(e){throw new Error("เปิดรูปนี้ไม่ได้ ใช้ไฟล์ JPG หรือ PNG")}
+ const s=Math.min(1,1400/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
+ const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+ const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.88));return{u8:new Uint8Array(await b.arrayBuffer()),w:c.width,h:c.height}}
+/* minimal .docx (zip) reader/writer using the browser's own deflate */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+const pipeZ=async(u,s)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(s)).arrayBuffer());
+function unzipDir(u){const v=new DataView(u.buffer,u.byteOffset,u.byteLength);let e=u.length-22;while(e>=0&&v.getUint32(e,true)!=0x06054b50)e--;if(e<0)throw new Error("ไฟล์นี้ไม่ใช่เอกสาร Word");
+ const cnt=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);const out=[];
+ for(let i=0;i<cnt;i++){if(v.getUint32(p,true)!=0x02014b50)throw new Error("ไฟล์ Word เสีย");const nl=v.getUint16(p+28,true),el=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
+  const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl)),ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);
+  out.push({name,flag:v.getUint16(p+8,true)&~8,meth:v.getUint16(p+10,true),time:v.getUint16(p+12,true),date:v.getUint16(p+14,true),crc:v.getUint32(p+16,true),usz:v.getUint32(p+24,true),attr:v.getUint32(p+38,true),nameB:u.subarray(p+46,p+46+nl),data:u.subarray(ds,ds+v.getUint32(p+20,true))});p+=46+nl+el+cl}return out}
+async function zipRead(en){return en.meth==0?en.data:pipeZ(en.data,new DecompressionStream("deflate-raw"))}
+async function zipSet(en,raw){en.crc=crc32(raw);en.usz=raw.length;en.data=await pipeZ(raw,new CompressionStream("deflate-raw"));en.meth=8}
+function zipBuild(list){const parts=[],cen=[];let off=0;
+ for(const e of list){const h=new Uint8Array(30),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,e.flag,true);v.setUint16(8,e.meth,true);v.setUint16(10,e.time,true);v.setUint16(12,e.date,true);v.setUint32(14,e.crc,true);v.setUint32(18,e.data.length,true);v.setUint32(22,e.usz,true);v.setUint16(26,e.nameB.length,true);
+  const c=new Uint8Array(46),w=new DataView(c.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,e.flag,true);w.setUint16(10,e.meth,true);w.setUint16(12,e.time,true);w.setUint16(14,e.date,true);w.setUint32(16,e.crc,true);w.setUint32(20,e.data.length,true);w.setUint32(24,e.usz,true);w.setUint16(28,e.nameB.length,true);w.setUint32(38,e.attr,true);w.setUint32(42,off,true);
+  parts.push(h,e.nameB,e.data);cen.push(c,e.nameB);off+=30+e.nameB.length+e.data.length}
+ const cs=cen.reduce((a,b)=>a+b.length,0),z=new Uint8Array(22),v=new DataView(z.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,list.length,true);v.setUint16(10,list.length,true);v.setUint32(12,cs,true);v.setUint32(16,off,true);
+ return new Blob([...parts,...cen,z],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})}
+const fromB64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+const NS={w:"http://schemas.openxmlformats.org/wordprocessingml/2006/main",wp:"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing",a:"http://schemas.openxmlformats.org/drawingml/2006/main",pic:"http://schemas.openxmlformats.org/drawingml/2006/picture",r:"http://schemas.openxmlformats.org/officeDocument/2006/relationships"};
+function zipAdd(list,name,u8){const en={name,flag:0,meth:0,time:0,date:0x5A21,crc:crc32(u8),usz:u8.length,attr:0,nameB:new TextEncoder().encode(name),data:u8};const i=list.findIndex(e=>e.name==name);if(i>=0)list[i]=en;else list.push(en)}
+async function fillReceipt(b64,f){const list=unzipDir(fromB64(b64)),en=list.find(e=>e.name=="word/document.xml");if(!en)throw new Error("ไฟล์นี้ไม่ใช่เอกสาร Word");
+ const W=NS.w,doc=new DOMParser().parseFromString(new TextDecoder().decode(await zipRead(en)),"application/xml");
+ if(doc.getElementsByTagName("parsererror").length)throw new Error("อ่านไฟล์ Word ไม่ได้");
+ const all=t=>[...doc.getElementsByTagNameNS(W,t)],txt=n=>[...n.getElementsByTagNameNS(W,"t")].map(t=>t.textContent).join("");
+ const runRp=n=>n&&[...n.getElementsByTagNameNS(W,"rPr")].find(x=>x.parentNode.localName=="r"),markRp=n=>n&&[...n.getElementsByTagNameNS(W,"rPr")].find(x=>x.parentNode.localName=="pPr");
+ const setP=(p,text,rp)=>{[...p.childNodes].forEach(c=>{if(c.localName!="pPr")p.removeChild(c)});if(Array.isArray(text)){text.forEach(s=>{if(s=="\t"){const r=doc.createElementNS(W,"w:r");if(rp)r.appendChild(rp.cloneNode(true));r.appendChild(doc.createElementNS(W,"w:tab"));p.appendChild(r)}else setP.add(p,s,rp)});return}setP.add(p,text,rp)};
+ setP.add=(p,text,rp)=>{const r=doc.createElementNS(W,"w:r");if(rp)r.appendChild(rp.cloneNode(true));
+  const t=doc.createElementNS(W,"w:t");t.setAttributeNS("http://www.w3.org/XML/1998/namespace","xml:space","preserve");t.textContent=text;r.appendChild(t);p.appendChild(r)};
+ const setCell=(tc,text,rp)=>{const ps=[...tc.getElementsByTagNameNS(W,"p")];let p=ps[0];if(!p){p=doc.createElementNS(W,"w:p");tc.appendChild(p)}ps.slice(1).forEach(x=>x.parentNode.removeChild(x));setP(p,text,rp)};
+ const paras=all("p"),findP=re=>paras.find(p=>re.test(txt(p)));
+ /* name + ID on one line, address */
+ const pn=findP(/ชื่อผู้รับเงิน/);
+ if(pn){const rp=runRp(pn),sameId=/เลขที่บัตร/.test(txt(pn));
+  if(sameId){/* tab stop at the middle of the writing width */
+   const sz=doc.getElementsByTagNameNS(W,"pgSz")[0],mg=doc.getElementsByTagNameNS(W,"pgMar")[0],ga=(e,a)=>e?+(e.getAttributeNS(W,a)||e.getAttribute("w:"+a)||0):0;
+   const half=Math.round(((ga(sz,"w")||11906)-ga(mg,"left")-ga(mg,"right"))/2);
+   let pPr=[...pn.childNodes].find(c=>c.localName=="pPr");if(!pPr){pPr=doc.createElementNS(W,"w:pPr");pn.insertBefore(pPr,pn.firstChild)}
+   [...pPr.childNodes].filter(c=>c.localName=="tabs").forEach(c=>pPr.removeChild(c));
+   const tabs=doc.createElementNS(W,"w:tabs"),tb=doc.createElementNS(W,"w:tab");tb.setAttributeNS(W,"w:val","left");tb.setAttributeNS(W,"w:pos",String(half));tabs.appendChild(tb);
+   const AFTER=["suppressAutoHyphens","kinsoku","wordWrap","overflowPunct","topLinePunct","autoSpaceDE","autoSpaceDN","bidi","adjustRightInd","snapToGrid","spacing","ind","contextualSpacing","mirrorIndents","suppressOverlap","jc","textDirection","textAlignment","textboxTightWrap","outlineLvl","divId","cnfStyle","rPr","sectPr","pPrChange"];
+   pPr.insertBefore(tabs,[...pPr.childNodes].find(c=>AFTER.includes(c.localName))||null);
+   setP(pn,[`ชื่อผู้รับเงิน ${f.name}`,"\t",`เลขที่บัตรประจำตัวประชาชน ${f.id}`],rp)}
+  else setP(pn,`ชื่อผู้รับเงิน ${f.name}`,rp);
+  if(!sameId){const pi=findP(/เลขที่บัตรประจำตัวประชาชน/);if(pi)setP(pi,`เลขที่บัตรประจำตัวประชาชน ${f.id}`,runRp(pi))}}
+ const pa=paras.find(p=>/^\s*ที่อยู่/.test(txt(p)));if(pa)setP(pa,`ที่อยู่ ${f.addr}`,runRp(pa));
+ /* table: column under "รายการ" — row 2 = item, row 3 = tax */
+ const grid=tr=>{let g=0;return[...tr.childNodes].filter(c=>c.localName=="tc").map(tc=>{const s=tc.getElementsByTagNameNS(W,"gridSpan")[0],n=s?+s.getAttributeNS(W,"val")||+s.getAttribute("w:val")||1:1,o={tc,g,n};g+=n;return o})};
+ let done=false;
+ for(const tbl of all("tbl")){const trs=[...tbl.childNodes].filter(c=>c.localName=="tr");if(trs.length<3)continue;
+  const hd=grid(trs[0]).find(c=>txt(c.tc).trim()=="รายการ");if(!hd)continue;
+  const at=tr=>grid(tr).find(c=>hd.g>=c.g&&hd.g<c.g+c.n),c2=at(trs[1]),c3=at(trs[2]);if(!c2||!c3)continue;
+  const base=runRp(c3.tc)||runRp(c2.tc)||markRp(c2.tc);setCell(c2.tc,f.b2,base);setCell(c3.tc,f.b3,base);done=true;break}
+ if(!done){const one=all("tc").find(c=>txt(c).trim()=="1.");let t=one&&one.nextElementSibling;while(t&&t.localName!="tc")t=t.nextElementSibling;
+  if(!t)throw new Error("ไม่เจอช่อง รายการ ในตารางของฟอร์ม");setCell(t,f.b2,runRp(one)||markRp(t))}
+ /* Job Code */
+ if(f.job){const pj=findP(/Job\s*Code/i);if(pj){const s=txt(pj),m=s.match(/Job\s*Code\s*:?/i),e=m.index+m[0].length,rest=s.slice(e).replace(/^[\s.…_]*/,"");setP(pj,s.slice(0,e)+" "+f.job+(rest?" "+rest:""),runRp(pj))}}
+ /* ID card picture, ~4 lines below the payer line, 5.4 cm high */
+ if(f.img){const pp=findP(/ผู้จ่ายเงิน/);if(pp){const rid="rIdIdCard1",cy=1944000,cx=Math.round(cy*f.img.w/f.img.h);
+   const frag=new DOMParser().parseFromString(`<w:p xmlns:w="${NS.w}" xmlns:wp="${NS.wp}" xmlns:a="${NS.a}" xmlns:pic="${NS.pic}" xmlns:r="${NS.r}"><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="9101" name="ID card"/><a:graphic><a:graphicData uri="${NS.pic}"><pic:pic><pic:nvPicPr><pic:cNvPr id="9101" name="idcard.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`,"application/xml");
+   let anchor=pp;while(anchor.parentNode&&anchor.parentNode.localName!="body")anchor=anchor.parentNode;
+   /* drop empty paragraphs right after, so the page does not spill over */
+   let nx=anchor.nextElementSibling;while(nx&&nx.localName=="p"&&!txt(nx).trim()&&!nx.getElementsByTagNameNS(W,"sectPr").length&&!nx.getElementsByTagNameNS(W,"drawing").length){const k=nx.nextElementSibling;nx.parentNode.removeChild(nx);nx=k}
+   const ref=anchor.nextSibling,ins=n=>anchor.parentNode.insertBefore(n,ref);
+   for(let i=0;i<4;i++)ins(doc.createElementNS(W,"w:p"));ins(doc.importNode(frag.documentElement,true));
+   const re=list.find(e=>e.name=="word/_rels/document.xml.rels"),rd=new DOMParser().parseFromString(new TextDecoder().decode(await zipRead(re)),"application/xml"),RN="http://schemas.openxmlformats.org/package/2006/relationships";
+   [...rd.getElementsByTagNameNS(RN,"Relationship")].filter(x=>x.getAttribute("Id")==rid).forEach(x=>x.remove());
+   const rel=rd.createElementNS(RN,"Relationship");rel.setAttribute("Id",rid);rel.setAttribute("Type",NS.r+"/image");rel.setAttribute("Target","media/idcard_print.jpg");rd.documentElement.appendChild(rel);
+   await zipSet(re,new TextEncoder().encode(new XMLSerializer().serializeToString(rd)));
+   const ct=list.find(e=>e.name=="[Content_Types].xml"),cd=new DOMParser().parseFromString(new TextDecoder().decode(await zipRead(ct)),"application/xml"),CN="http://schemas.openxmlformats.org/package/2006/content-types";
+   if(![...cd.getElementsByTagNameNS(CN,"Default")].some(x=>x.getAttribute("Extension").toLowerCase()=="jpg")){const d=cd.createElementNS(CN,"Default");d.setAttribute("Extension","jpg");d.setAttribute("ContentType","image/jpeg");cd.documentElement.insertBefore(d,cd.documentElement.firstChild);await zipSet(ct,new TextEncoder().encode(new XMLSerializer().serializeToString(cd)))}
+   zipAdd(list,"word/media/idcard_print.jpg",f.img.u8)}}
+ await zipSet(en,new TextEncoder().encode(new XMLSerializer().serializeToString(doc)));
+ return zipBuild(list)}
+/* Word -> PDF: render the filled form in the page, photograph each page, wrap the pictures in a PDF */
+const LIBS=window.__LIBS||["https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js","https://cdn.jsdelivr.net/npm/docx-preview@0.3.7/dist/docx-preview.min.js","https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"];
+let libP=null;
+const loadLibs=()=>libP||(libP=LIBS.reduce((p,src)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>{libP=null;no(new Error("โหลดตัวสร้าง PDF ไม่ได้ ลองอีกครั้ง"))};document.head.appendChild(s)})),Promise.resolve()));
+/* after rendering: tick boxes inline (or ☐ where the renderer drew none), tabs laid out like Word */
+function fixRender(host){const TAB=48;
+ for(const p of host.querySelectorAll("section.docx p")){const t=p.textContent;
+  if(/เงินสด|เช็ค/.test(t)&&!/ชื่อผู้รับเงิน/.test(t)){const g=p.querySelectorAll("svg");
+   if(g.length)g.forEach(s=>{const d=s.parentElement;if(d&&d.tagName=="DIV")d.style.cssText="display:inline-block;vertical-align:-2px;margin:0 2px";s.querySelectorAll("rect").forEach(r=>{r.setAttribute("fill","none");r.setAttribute("stroke","#000");r.setAttribute("stroke-width","1.5")})});
+   else for(const sp of p.querySelectorAll("span")){if(!sp.children.length&&/^\s*(เงินสด|เช็ค)/.test(sp.textContent)){sp.textContent="☐ "+sp.textContent.trimStart();}}}}
+ for(const p of host.querySelectorAll("section.docx p")){const half=/ชื่อผู้รับเงิน/.test(p.textContent)&&/เลขที่บัตร/.test(p.textContent);
+  for(const s of p.querySelectorAll(".docx-tab-stop")){s.style.display="inline-block";s.style.width="0px";
+   const pl=p.getBoundingClientRect().left,x=s.getBoundingClientRect().left-pl,goal=half?Math.max(x+8,p.clientWidth/2):(Math.floor(x/TAB)+1)*TAB;s.style.width=Math.max(4,goal-x)+"px"}}}
+async function docxToPdf(blob){await loadLibs();const host=document.createElement("div");host.className="pdfhost";document.body.appendChild(host);
+ try{await window.docx.renderAsync(blob,host,host,{className:"docx",inWrapper:false,breakPages:true,ignoreLastRenderedPageBreak:true,experimental:true,useBase64URL:true});
+  if(document.fonts)await document.fonts.ready;fixRender(host);
+  await Promise.all([...host.querySelectorAll("img")].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+  const out=[];for(const pg of host.querySelectorAll("section.docx")){const c=await html2canvas(pg,{scale:2.5,backgroundColor:"#ffffff",logging:false,useCORS:true});
+   out.push({w:pg.offsetWidth,h:pg.offsetHeight,pw:c.width,ph:c.height,jpg:new Uint8Array(await (await new Promise(r=>c.toBlob(r,"image/jpeg",.92))).arrayBuffer())})}
+  if(!out.length)throw new Error("แปลงฟอร์มเป็น PDF ไม่ได้");return makePdf(out)}finally{host.remove()}}
+function makePdf(pages){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=x=>{const u=typeof x=="string"?enc.encode(x):x;parts.push(u);len+=u.length};
+ push("%PDF-1.4\n");offs[1]=len;push("1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n");
+ offs[2]=len;push(`2 0 obj<</Type/Pages/Kids[${pages.map((_,k)=>`${3+3*k} 0 R`).join(" ")}]/Count ${pages.length}>>endobj\n`);
+ pages.forEach((p,k)=>{const a=3+3*k,W=(p.w*.75).toFixed(2),H=(p.h*.75).toFixed(2),cs=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+  offs[a]=len;push(`${a} 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</Im0 ${a+2} 0 R>>>>/Contents ${a+1} 0 R>>endobj\n`);
+  offs[a+1]=len;push(`${a+1} 0 obj<</Length ${cs.length}>>stream\n${cs}\nendstream\nendobj\n`);
+  offs[a+2]=len;push(`${a+2} 0 obj<</Type/XObject/Subtype/Image/Width ${p.pw}/Height ${p.ph}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.jpg.length}>>stream\n`);push(p.jpg);push("\nendstream\nendobj\n")});
+ const n=3+3*pages.length,xo=len;let x=`xref\n0 ${n}\n0000000000 65535 f \n`;for(let i=1;i<n;i++)x+=String(offs[i]).padStart(10,"0")+" 00000 n \n";
+ push(x+`trailer<</Size ${n}/Root 1 0 R>>\nstartxref\n${xo}\n%%EOF\n`);return new Blob(parts,{type:"application/pdf"})}
+const dShort=r=>{const [y,m,d]=r.d.split("-").map(Number);return `${d} ${MS[m-1]} ${String(y+543).slice(2)}`};
+function renderRcpt(){const p=P[rPid];if(!p)return;const c=crew[rPid]||{},mk=master(),t=mk&&blobs.tpl[mk],key=dk(rPid);
+ $("rT").textContent="ใบแทนใบเสร็จรับเงิน · "+p.name;
+ $("rFile").innerHTML=blobs.tpl.master?`ฟอร์มต้นแบบ (ใช้กับทุกคน): <b>${esc(blobs.tpl.master.name)}</b>`:`<span class="em">ยังไม่มีฟอร์มต้นแบบ · กด เพิ่มฟอร์ม แล้วเลือกไฟล์ Word (.docx) ที่ใช้กับฟรีแลนซ์ทุกคน</span>`;
+ $("rUpL").textContent=blobs.tpl.master?"เปลี่ยนฟอร์ม":"เพิ่มฟอร์ม";
+ const miss=[[!c.th,"ชื่อ-นามสกุล"],[!c.ti,"คำนำหน้า"],[!c.idno,"เลขบัตรประชาชน"],[!c.addr,"ที่อยู่"],[!blobs.idc[key],"รูปบัตรประชาชน"]].filter(x=>x[0]).map(x=>x[1]);
+ $("rWarn").innerHTML=miss.length?`ข้อมูลของ ${esc(p.name)} ยังไม่ครบ: ${miss.join(" · ")} <button class="mini" data-dedit="${esc(rPid)}">กรอกข้อมูล</button>`:"";$("rWarn").hidden=!miss.length;
+ const from=TODAY.slice(0,8)+"01",mine=$("rMine").checked;
+ const list=rows.filter(r=>r.d>=from&&!r.x&&(!mine||people(r).includes(rPid))).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+ $("rList").innerHTML=list.length?list.map(r=>{const inn=people(r).includes(rPid);
+  return `<div class="ritem ${r.p}"><span class="dt">${dShort(r)}</span><span><span class="pg ${r.p}">${r.p=="per"?"PER":r.p=="yin"?"ยินดี":"อื่น ๆ"}</span>${esc(r.t)}${r.j?`<span class="jcb">${esc(r.j)}</span>`:""}${inn?'<span class="in">อยู่ในทีม</span>':""}</span><span class="rbs"><button class="mini" data-rword="${esc(r.id)}" ${t?"":"disabled"} title="ไฟล์ Word ที่เติมข้อมูลแล้ว">Word</button><button class="rbtn" data-rprint="${esc(r.id)}" ${t?"":"disabled"} title="${t?"สร้างไฟล์ PDF พร้อมพิมพ์":"เพิ่มฟอร์มต้นแบบก่อน"}">${PRN}Print</button></span></div>`}).join("")
+  :`<div class="empty">${mine?"ยังไม่มีเทปตั้งแต่เดือนนี้ที่ "+esc(p.name)+" อยู่ในทีม · เอาติ๊กด้านบนออกเพื่อดูทุกเทป":"ยังไม่มีเทปตั้งแต่เดือนนี้"}</div>`;
+ $("rWht").innerHTML=WHTQ.map(([q,l])=>{const f=blobs.wht[key+"-"+q];
+  return `<div class="wrow"><b>${l}</b><span class="em">${f?esc(f.name)+" · "+kb(f.size||0):"ยังไม่มีไฟล์"}</span><label class="mini up">${f?"เปลี่ยนไฟล์":"เพิ่มไฟล์"}<input type="file" data-wup="${q}" accept=".pdf,.docx,.jpg,.jpeg,.png,application/pdf,image/*" hidden></label><button class="rbtn" data-wprint="${q}" ${f?"":"disabled"}>${PRN}Print</button></div>`}).join("")}
+function openRcpt(id){if(!db){toast("เปิดผ่าน claude.ai เพื่อใช้ใบเสร็จ");return}if(!own){toast("ใบเสร็จเปิดได้เฉพาะเจ้าของตาราง");return}rPid=id;
+ $("rMine").checked=rows.some(r=>r.d>=TODAY.slice(0,8)+"01"&&!r.x&&people(r).includes(id));renderRcpt();$("rdlg").classList.add("on")}
+async function uploadMaster(file){if(!file)return;if(!/\.docx$/i.test(file.name)){toast("ใช้ได้เฉพาะไฟล์ Word .docx");return}
+ const u=new Uint8Array(await file.arrayBuffer());if(u[0]!=0x50||u[1]!=0x4b){toast("ไฟล์นี้ไม่ใช่ .docx");return}
+ try{await putBlob("tpl","master",u,{name:file.name,size:file.size},(i,n)=>$("rUpL").textContent=`กำลังอัปโหลด ${i}/${n}…`);toast("บันทึกฟอร์มต้นแบบแล้ว · ใช้กับทุกคน")}
+ catch(e){toast("อัปโหลดไม่สำเร็จ · "+((e&&e.message)||"ลองใหม่"))}renderRcpt()}
+async function uploadWht(q,file){if(!file)return;const key=dk(rPid)+"-"+q;
+ if(file.size>15*1048576){toast("ไฟล์ใหญ่เกิน 15 MB");return}
+ try{await putBlob("wht",key,new Uint8Array(await file.arrayBuffer()),{name:file.name,size:file.size});toast("บันทึกไฟล์ "+file.name+" แล้ว")}
+ catch(e){toast("อัปโหลดไม่สำเร็จ · "+((e&&e.message)||"ลองใหม่"))}renderRcpt()}
+const safeName=s=>s.replace(/[\\/:*?"<>|]+/g," ").replace(/\s+/g," ").slice(0,120).trim();
+async function saveFile(filename,data){dl=dl||await window.claude?.use?.("downloads");if(!dl)throw new Error("หน้านี้บันทึกไฟล์ไม่ได้ในมุมมองนี้");await dl.save({filename,data})}
+const failMsg=e=>{const c=e&&e.code;return c=="declined"?"ยกเลิกการบันทึกไฟล์":c=="rate_limited"?"รอสักครู่แล้วลองอีกครั้ง":"ไม่สำเร็จ · "+((e&&e.message)||"ลองใหม่")};
+async function buildReceipt(r,forPdf){const p=P[rPid],c=crew[rPid]||{},key=dk(rPid);let img=null;
+ if(blobs.idc[key]){const m=blobs.idc[key];img={u8:fromB64(await getBlob("idc",key)),w:m.w||856,h:m.h||540}}
+ return fillReceipt(await getBlob("tpl",master()),{name:`${c.ti||""}${c.th||""}`,id:fmtId(c.idno),addr:c.addr||"",b2:b2Text(p,r),b3:b3Text(p),job:r.j||"",img,})}
+async function printRcpt(btn,rid,word){const p=P[rPid],r=rows.find(x=>x.id==rid);if(!p||!r)return;const old=btn.innerHTML;btn.disabled=true;btn.textContent=word?"…":"กำลังสร้าง PDF…";
+ try{const fn=safeName(`ใบแทนใบเสร็จ ${p.name} ${dShort(r)} ${r.t}`);
+  if(word)await saveFile(fn+".docx",await buildReceipt(r,false));
+  else await saveFile(fn+".pdf",await docxToPdf(await buildReceipt(r,true)));
+  toast(word?"บันทึกไฟล์ Word แล้ว":"บันทึก PDF แล้ว · เปิดไฟล์แล้วสั่งพิมพ์ได้เลย")}
+ catch(e){toast(failMsg(e))}btn.disabled=false;btn.innerHTML=old}
+async function printWht(btn,q){const p=P[rPid],key=dk(rPid)+"-"+q,m=blobs.wht[key];if(!p||!m)return;const old=btn.innerHTML;btn.disabled=true;btn.textContent="…";
+ try{const ext=(m.name.match(/\.[a-z0-9]+$/i)||[".pdf"])[0].toLowerCase(),l=WHTQ.find(x=>x[0]==q)[1];
+  await saveFile(safeName(`หนังสือรับรองหัก ณ ที่จ่าย ${p.name} ${l}`)+ext,new Blob([fromB64(await getBlob("wht",key))]));toast("บันทึกไฟล์แล้ว · เปิดไฟล์แล้วสั่งพิมพ์ได้เลย")}
+ catch(e){toast(failMsg(e))}btn.disabled=false;btn.innerHTML=old}
+$("rClose").onclick=()=>$("rdlg").classList.remove("on");
+$("rdlg").addEventListener("click",e=>{if(e.target==$("rdlg"))$("rdlg").classList.remove("on");
+ let b=e.target.closest("[data-rprint]");if(b){printRcpt(b,b.dataset.rprint,false);return}
+ b=e.target.closest("[data-rword]");if(b){printRcpt(b,b.dataset.rword,true);return}
+ b=e.target.closest("[data-wprint]");if(b)printWht(b,b.dataset.wprint)});
+$("rdlg").addEventListener("change",e=>{const w=e.target.closest("[data-wup]");if(w){const f=w.files[0];w.value="";uploadWht(w.dataset.wup,f)}});
+$("rMine").addEventListener("change",renderRcpt);
+$("rUp").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";uploadMaster(f)});
+/* person dialog: contact, bank, ID card */
+let pImg=null;
+function openPerson(id){if(!own){toast("ดูได้อย่างเดียว · แก้ไขได้เฉพาะเจ้าของตาราง");return}if(!guard())return;
+ const isNew=id=="new",p=isNew?{id:"new",name:"",role:rfilt!="all"?rfilt:"cam"}:P[id],c=isNew?{}:crew[id]||{};if(!p)return;dirEdit=id;pImg=null;
+ $("pT").textContent=isNew?"เพิ่มฟรีแลนซ์":"ข้อมูล "+p.name;$("dSave").dataset.id=id;
+ $("dN").value=p.name||"";$("dR").innerHTML=RORD.map(r=>`<option value="${r}" ${r==p.role?"selected":""}>${ROLES[r]}</option>`).join("");
+ $("dTi").value=c.ti||"";$("dTh").value=c.th||"";$("dEn").value=c.en||"";$("dP").value=c.phone||"";$("dB").value=c.bank||"";$("dA").value=c.acct||"";$("dId").value=c.idno||"";$("dAd").value=c.addr||"";
+ const key=dk(id),m=!isNew&&blobs.idc[key];$("dImgP").innerHTML=m?'<span class="em">กำลังโหลดรูป…</span>':'<span class="em">ยังไม่มีรูปบัตร</span>';$("dImgL").textContent=m?"เปลี่ยนรูปบัตร":"เพิ่มรูปบัตรประชาชน";
+ if(m)getBlob("idc",key).then(b=>{if(dirEdit==id)$("dImgP").innerHTML=`<img alt="รูปบัตรประชาชน" src="data:image/jpeg;base64,${b}">`}).catch(()=>{$("dImgP").innerHTML='<span class="em">โหลดรูปไม่ได้</span>'});
+ $("pdlg").classList.add("on");$("dN").focus()}
+function closePerson(){$("pdlg").classList.remove("on");dirEdit=null;pImg=null;renderDir()}
+$("dImg").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{pImg=await shrinkImg(f);$("dImgP").innerHTML=`<img alt="รูปบัตรประชาชน" src="${URL.createObjectURL(new Blob([pImg.u8],{type:"image/jpeg"}))}">`;$("dImgL").textContent="เปลี่ยนรูปบัตร"}catch(err){toast(err.message)}});
+$("pCancel").onclick=closePerson;$("pdlg").addEventListener("click",e=>{if(e.target==$("pdlg"))closePerson()});
+$("pfrm").addEventListener("submit",async e=>{e.preventDefault();const id=$("dSave").dataset.id,name=$("dN").value.trim();if(!name){$("dN").focus();return}
+ const role=$("dR").value,c={ti:$("dTi").value,th:$("dTh").value.trim(),en:$("dEn").value.trim(),phone:$("dP").value.trim(),bank:$("dB").value.trim(),acct:$("dA").value.trim(),idno:fmtId($("dId").value),addr:$("dAd").value.replace(/\s+/g," ").trim()};
+ const isNew=id=="new",pid=isNew?"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5):id,ord=isNew?Date.now()/1e9+100:P[pid].ord,img=pImg;
+ $("dSave").disabled=true;
+ const ok=await putPerson(pid,{name,role,ord},c);
+ if(ok&&img){try{$("dSave").textContent="กำลังบันทึกรูป…";await putBlob("idc",dk(pid),img.u8,{name:"idcard.jpg",size:img.u8.length,w:img.w,h:img.h})}catch(err){toast("บันทึกรูปบัตรไม่สำเร็จ · "+((err&&err.message)||"ลองใหม่"))}}
+ $("dSave").disabled=false;$("dSave").textContent="บันทึก";
+ if(ok){closePerson();toast((isNew?"เพิ่ม ":"บันทึกข้อมูล ")+name+" แล้ว");if($("rdlg").classList.contains("on"))renderRcpt()}});
+const EXPC=["shoots","people","crew","tpl","tplpart","idc","idcpart","wht","whtpart"];
+const RAW={};const keep=(c,snap)=>{const o={};snap.docs.forEach(s=>{o[s.id]=s.data()});RAW[c]=o};
+const withTO=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error("หมดเวลาโหลดข้อมูล")),ms))]);
+$("expBtn").addEventListener("click",async e=>{const b=e.currentTarget;if(!db||!own){toast("ส่งออกได้เฉพาะเจ้าของ เมื่อเปิดผ่าน claude.ai");return}if(!RAW.shoots){toast("ข้อมูลยังโหลดไม่เสร็จ รอสักครู่แล้วกดใหม่");return}b.disabled=true;b.textContent="กำลังส่งออก…";
+ try{const out={artifact:"Freelance Cameraman Queue",exportedAt:new Date().toISOString(),collections:{}};for(const c of ["shoots","people","crew","tpl","idc","wht"])out.collections[c]=Object.entries(RAW[c]||{}).map(([id,data])=>({id,data}));
+  for(const c of ["tpl","idc","wht"]){const L=out.collections[c+"part"]=[];for(const [key,t] of Object.entries(RAW[c]||{}))for(let i=0;i<(t.parts||0);i++){const id=`${key}-${t.ver}-${i}`;b.textContent=`กำลังโหลด ${c} ${key}…`;const sn=await withTO(db.doc(`${c}part/${id}`).get(),20000);if(sn.exists)L.push({id,data:sn.data()})}}
+  await saveFile(`freelance-queue-db-${TODAY}.json`,new Blob([JSON.stringify(out,null,1)],{type:"application/json"}));
+  toast("ส่งออกแล้ว · "+EXPC.map(c=>c+" "+out.collections[c].length).join(", "))}catch(err){toast("ส่งออกไม่สำเร็จ · "+((err&&err.message)||"ลองใหม่"))}
+ b.disabled=false;b.textContent="ส่งออกฐานข้อมูล (JSON)"});
+const busy=()=>{const a=document.activeElement;return a&&a.matches&&a.matches("input[data-rm],input[data-jc],select[data-k]")};
+(async()=>{try{db=await window.claude?.use?.("db")}catch(e){db=null}
+ if(!db){own=true;render();status("ดูได้อย่างเดียว · การแก้ไขจะไม่ถูกบันทึก","bad");$("dirNote").textContent="เปิดผ่าน claude.ai เพื่อดูและแก้ข้อมูลติดต่อ";return}
+ try{const u=await window.claude?.use?.("user");own=!!(u&&await u.isOwner())}catch(e){own=false}
+ document.body.classList.toggle("ro",!own);$("expBtn").hidden=!own;render();
+ if(!own)$("dirNote").textContent="ดูได้อย่างเดียว · ข้อมูลติดต่อ บัญชี บัตรประชาชน และใบเสร็จ เปิดได้เฉพาะเจ้าของตาราง";
+ const watch=c=>{try{db.collection(c).onSnapshot(snap=>{keep(c,snap);const o={};snap.docs.forEach(s=>{o[s.id]=s.data()});blobs[c]=o;if($("rdlg").classList.contains("on"))renderRcpt();if(c=="idc"&&view=="f"&&!dirEdit)renderDir()},()=>{})}catch(e){}};
+ if(own)["tpl","idc","wht"].forEach(watch);
+ const tm=setTimeout(()=>status("ยังโหลดข้อมูลร่วมไม่ได้ ลองรีเฟรช","bad"),10000);
+ try{db.collection("shoots").onSnapshot(snap=>{clearTimeout(tm);keep("shoots",snap);const o={};snap.docs.forEach(s=>{o[s.id]=s.data()});over=o;
+   if(!snap.metadata||!snap.metadata.fromCache)ready=true;merge();if(!busy()&&!dirEdit)render();
+   status(ready?(own?"ข้อมูลล่าสุด · แชร์ร่วมกันทุกคน":"ข้อมูลล่าสุด · ดูได้อย่างเดียว"):"กำลังซิงก์…",ready?"ok":"")},
+  err=>{clearTimeout(tm);status("โหลดข้อมูลร่วมไม่ได้","bad")})}catch(e){clearTimeout(tm);status("โหลดข้อมูลร่วมไม่ได้","bad")}
+ try{db.collection("people").onSnapshot(snap=>{keep("people",snap);const o={};snap.docs.forEach(s=>{o[fk(s.id)]=s.data()});pOver=o;mergeP();if(!busy()&&!dirEdit)render()},()=>{})}catch(e){}
+ try{db.collection("crew").onSnapshot(snap=>{keep("crew",snap);const o={};snap.docs.forEach(s=>{o[fk(s.id)]=s.data()});crew=o;if(view=="f"&&!dirEdit)renderDir()},
+  err=>{})}catch(e){}})();
+}
+
+}
 
 /* Fonts: Mitr (Google Fonts, SIL OFL 1.1) and IBM Plex Sans Thai (Copyright IBM Corp., SIL OFL 1.1),
  * [family, weight, characters, woff2 in base64]. Loaded from memory: Buzz pages can't fetch fonts. */
@@ -598,16 +789,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 }
 
 /* ---------- page ---------- */
-/* The Freelance Cameraman Queue, as it was in the claude.ai artifact, drawn into a shadow root.
- * Data comes from the stores (createStore) instead of the artifact's database:
- *   main channel:    shoots, people                       (everyone in the channel reads; editors write)
- *   private channel: crew, tpl, idc, wht and their *part  (bank, ID card, receipt files; may be the same channel)
- * Files (receipt form, ID card photos, WHT files) are kept as base64 split over several records,
- * so they live in the channel under the channel's access rules, like everything else. */
+/* The Freelance Cameraman Queue artifact, run as it is (vendor/artifact.html: its markup, styles and
+ * code), inside a shadow root. Its claude.ai database is replaced by a small bridge (makeDb) onto
+ * the stores, so the page looks and works exactly like the artifact:
+ *   main channel:    shoots, people, archive (past shoots, one record per year)
+ *   private channel: crew, tpl, idc, wht and their *part (bank, ID card, receipt files)
+ * Only the bridge, the lock screen and the import button are new. */
 
-const MAIN_COLS = ["shoots", "people", "archive"]; // archive: past shoots packed one record per year, so a full import is ~60 sends, not ~470
+const MAIN_COLS = ["shoots", "people", "archive"];
 const SECRET_COLS = ["crew", "tpl", "tplpart", "idc", "idcpart", "wht", "whtpart"];
-const PART_CHARS = 180000; // base64 characters per record, well under the relay's 256 KB per record
+const CUT_DAY = "2026-12-10"; // shoots before this are history: packed into archive records on import
 
 function loadFonts() {
   const faces = [];
@@ -632,457 +823,141 @@ function toHex(key) {
   return out.length === 32 ? out.map(b => b.toString(16).padStart(2, "0")).join("") : "";
 }
 
-const ROOT_HTML = `<svg width="0" height="0" style="position:absolute"><defs><path id="star" d="M12 1.5l2.7 6.6 7.1.6-5.4 4.6 1.7 7-6.1-3.8-6.1 3.8 1.7-7L2.2 8.7l7.1-.6z"/><path id="spark" d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0z"/><path id="lockp" d="M7 10V7a5 5 0 0110 0v3h1a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8a2 2 0 012-2h1zm2 0h6V7a3 3 0 00-6 0v3z"/></defs></svg>
-<header class="band top">
- <svg class="sky" id="sky" aria-hidden="true"></svg>
- <div class="wrap">
-  <div><h1>Freelance Cameraman Queue</h1>
-  <p class="sub">Perspective · ยินดี — เลือกทีมงานแต่ละเทป ปกติคิวละ 4 pax</p></div>
-  <div class="sync" id="sync"><i></i><span>กำลังเชื่อมต่อ…</span></div>
- </div>
- <div class="wrap"><div class="tabs" id="tabs" role="tablist"></div></div>
-</header>
-<section class="band" id="lockView" hidden><div class="wrap lock"><svg viewBox="0 0 24 24"><use href="#lockp"/></svg><h2 id="lockT">ตารางนี้เป็นข้อมูลส่วนตัว</h2><p id="lockP">เห็นได้เฉพาะสมาชิกของช่องที่เก็บตาราง ถ้าควรเห็น ขอให้ Tun เพิ่มคุณเข้าช่อง</p></div></section>
-<div id="qView">
-<section class="band ctl" style="padding-bottom:6px"><div class="wrap">
- <button class="chip" data-f="all" aria-pressed="true">ทั้งหมด</button>
- <button class="chip" data-f="per" aria-pressed="false">Perspective</button>
- <button class="chip" data-f="yin" aria-pressed="false">ยินดี</button>
- <button class="chip" data-f="etc" aria-pressed="false">อื่น ๆ</button>
- <input id="q" type="search" placeholder="ค้นหาแขกรับเชิญ จังหวัด ชื่อทีมงาน…" aria-label="ค้นหา">
- <button class="add" id="addBtn">+ เพิ่มคิว</button>
-</div></section>
-<main class="band" style="padding-top:10px"><div class="wrap" id="list"></div></main>
-<section class="band" style="padding-top:0"><div class="wrap card"><h2><svg><use href="#star"/></svg><span id="stT">สถิติ</span></h2>
- <div class="statsg"><div class="figs" id="figs"></div><div class="ppl" id="ppl"></div></div></div></section>
-</div>
-<section class="band" id="fView" hidden><div class="wrap card"><h2><svg><use href="#spark"/></svg>ข้อมูล Freelance · ติดต่อและโอนเงิน</h2>
- <div class="dtop" id="roleChips"></div>
- <div class="scroll" style="border:0;border-radius:0"><table class="dir"><thead><tr><th>ชื่อเล่น</th><th>ชื่อ-นามสกุล (ไทย)</th><th>ชื่อ-นามสกุล (อังกฤษ)</th><th>หน้าที่</th><th>เบอร์โทร</th><th>ธนาคาร</th><th>เลขบัญชี</th><th>บัตรประชาชน</th><th></th></tr></thead><tbody id="dir"></tbody></table></div>
- <p class="note" id="dirNote">ตากล้องและผู้ช่วยที่เพิ่มที่นี่จะขึ้นใน drop-down ของตารางคิวทันที</p>
- <div class="io" id="io" hidden><button class="mini" id="expBtn">ส่งออกข้อมูล (สำรอง)</button><label class="mini up"><span id="impL">นำเข้าข้อมูล</span><input type="file" id="impF" accept=".json,application/json" multiple hidden></label><span class="em" style="font-size:12.5px">นำเข้าไฟล์ .json ที่ส่งออกจากตารางเดิมหรือจากที่นี่ · รายการที่มีอยู่แล้วจะถูกแทนด้วยค่าในไฟล์</span></div></div></section>
-<footer class="band foot"><div class="wrap">ข้อมูลเก่ายกมาจากไฟล์ ตารางงานตากล้อง.xlsx (ม.ค. 2566 – ธ.ค. 2569) · ปกติ Perspective ใช้ตากล้อง 3 + ผู้ช่วย 1 และ ยินดี ใช้ตากล้อง 2 + ผู้ช่วย 2 แต่เลือกเพิ่มได้ทุกช่อง (ช่องเส้นประ = ช่องเสริม) · ปุ่มท้ายเทป: คลิก 1 ครั้ง = Confirmed, 2 ครั้ง = Canceled, 3 ครั้ง = กลับไปเลือกใหม่ · คิวที่ Confirmed หรือ Canceled จะแก้ทีมงานและรายละเอียดไม่ได้ (ช่อง Remark ยังเขียนได้เสมอ)</div></footer>
-
-<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><form class="box" id="frm">
- <h2 id="dlgT">เพิ่มคิว</h2>
- <div class="row2"><label>วันที่<input type="date" id="fD" required></label><label>ถึงวันที่ (ถ้าหลายวัน)<input type="date" id="fE"></label></div>
- <label>รายการ<select id="fP"><option value="per">Perspective (ปกติกล้อง 3 + ผช. 1)</option><option value="yin">ยินดี (ปกติกล้อง 2 + ผช. 2)</option><option value="etc">อื่น ๆ</option></select></label>
- <label>ตอน (แขกรับเชิญ / สถานที่ / รายละเอียด)<input id="fT" required placeholder="คุณ… จ.…"></label>
- <label>Job Code<input id="fJ" placeholder="เช่น PER-2569-117" autocomplete="off"></label>
- <div class="acts"><button type="button" class="btn del" id="delBtn">ลบคิว</button><span style="display:flex;gap:10px"><button type="button" class="btn" id="cancelBtn">ปิด</button><button class="btn pri">บันทึก</button></span></div>
-</form></div>
-<div class="toast" id="toast"><span id="toastT"></span><button id="undoBtn">เลิกทำ</button></div>
-<div class="dlg" id="rdlg" role="dialog" aria-modal="true" aria-labelledby="rT"><div class="box rbox">
- <h2 id="rT">ใบแทนใบเสร็จรับเงิน</h2>
- <div class="rfile"><span id="rFile"></span><label class="mini up"><span id="rUpL">เพิ่มฟอร์ม</span><input type="file" id="rUp" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></label></div>
- <div class="rwarn" id="rWarn" hidden></div>
- <label class="chk"><input type="checkbox" id="rMine" checked> แสดงเฉพาะเทปที่คนนี้อยู่ในทีม</label>
- <div class="rlist" id="rList"></div>
- <h3 class="rh">เอกสารรับรองหัก ณ ที่จ่าย</h3>
- <div class="wht" id="rWht"></div>
- <p class="note" style="margin:0">Print จะได้ไฟล์ PDF ที่เติมชื่อ เลขบัตร ที่อยู่ รายการ ภาษี Job Code และรูปบัตรให้แล้ว เปิดไฟล์แล้วสั่งพิมพ์ได้ทันที · ปุ่ม Word ได้ไฟล์ .docx ไว้แก้ต่อ</p>
- <div class="acts"><span></span><button type="button" class="btn" id="rClose">ปิด</button></div>
-</div></div>
-<div class="dlg" id="pdlg" role="dialog" aria-modal="true" aria-labelledby="pT"><form class="box pbox" id="pfrm">
- <h2 id="pT">ข้อมูลฟรีแลนซ์</h2>
- <div class="row3"><label>ชื่อเล่น<input id="dN" required></label><label>หน้าที่<select id="dR"></select></label><label>เบอร์โทร<input id="dP" inputmode="tel" placeholder="08x-xxx-xxxx"></label></div>
- <div class="row3"><label>คำนำหน้า<select id="dTi"><option value="">—</option><option>นาย</option><option>นาง</option><option>นางสาว</option></select></label><label class="sp2">ชื่อ-นามสกุล (ไทย)<input id="dTh" placeholder="ชื่อ นามสกุล"></label></div>
- <label>ชื่อ-นามสกุล (อังกฤษ)<input id="dEn" placeholder="Name Surname"></label>
- <div class="row2"><label>ธนาคาร<input id="dB"></label><label>เลขบัญชี<input id="dA" inputmode="numeric"></label></div>
- <label>เลขที่บัตรประจำตัวประชาชน<input id="dId" inputmode="numeric" placeholder="1 2345 67890 12 3"></label>
- <label>ที่อยู่<textarea id="dAd" rows="2" placeholder="บ้านเลขที่ ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด รหัสไปรษณีย์"></textarea></label>
- <div class="idrow"><div class="idprev" id="dImgP"></div><label class="mini up"><span id="dImgL">เพิ่มรูปบัตรประชาชน</span><input type="file" id="dImg" accept="image/*" hidden></label></div>
- <div class="acts"><span></span><span style="display:flex;gap:10px"><button type="button" class="btn" id="pCancel">ยกเลิก</button><button class="btn pri" id="dSave">บันทึก</button></span></div>
-</form></div>`;
+const EXTRA_CSS = `
+:host{display:block;height:100%;overflow:auto}
+.lock{max-width:560px;margin:80px auto;text-align:center;display:grid;gap:10px;justify-items:center;padding:0 20px}
+.lock svg{width:44px;height:44px;fill:#8b41f2}
+.lock h2{margin:0;font:500 22px/1.3 Mitr,"IBM Plex Sans Thai",sans-serif}
+.lock p{margin:0;color:#6b6290}
+#impL{cursor:pointer}`;
+const LOCK_HTML = `<div class="lock" id="lockView" hidden><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 5a3 3 0 0 1 6 0v3H9z"/></svg><h2>ไม่มีสิทธิ์เข้าถึง</h2><p>ตารางนี้อยู่ในช่องส่วนตัว #Cameraman Queue · ขอให้ Tun เพิ่มคุณเข้าช่องก่อน</p><p>This queue is in the private #Cameraman Queue channel. Ask Tun to add you.</p></div>`;
 
 function mountQueue(host, relay) {
-const dropFonts = loadFonts();
-const SR = host.shadowRoot || host.attachShadow({ mode: "open" });
-SR.innerHTML = "<style>" + CSS + '</style><div class="app">' + ROOT_HTML + "</div>";
-const app = SR.querySelector(".app");
-const $ = id => SR.getElementById(id);
-// Typing in the page must not set off Buzz's single-key shortcuts.
-app.addEventListener("keydown", e => { if (!e.metaKey && !e.ctrlKey && (e.target.matches("input,textarea,select") || SR.querySelector(".dlg.on"))) e.stopPropagation(); });
-const pref = { get(k) { try { return localStorage.getItem("camq." + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem("camq." + k, v); } catch (e) { /* not kept */ } } };
+  const dropFonts = loadFonts();
+  const SR = host.shadowRoot || host.attachShadow({ mode: "open" });
+  SR.innerHTML = `<style>${ART_CSS}${EXTRA_CSS}</style>${LOCK_HTML}<div class="app" id="camqApp">${ART_BODY}</div>`;
+  const app = SR.getElementById("camqApp"), lock = SR.getElementById("lockView");
+  const pref = { get(k) { try { return localStorage.getItem("camq." + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem("camq." + k, v); } catch (e) { /* not kept */ } } };
+  const editors = EDITORS.map(toHex).filter(Boolean);
+  const split = !!PRIVATE_CHANNEL_ID && PRIVATE_CHANNEL_ID !== CHANNEL_ID;
+  let dead = false, queued = false;
+  const listeners = new Map(); // collection -> Set of snapshot callbacks
+  const changed = () => { if (dead || queued) return; queued = true; queueMicrotask(() => { queued = false; if (!dead) publishAll(); }); };
+  const main = createStore(relay, changed, { channelId: CHANNEL_ID, collections: split ? MAIN_COLS : MAIN_COLS.concat(SECRET_COLS), editors });
+  const sec = split ? createStore(relay, changed, { channelId: PRIVATE_CHANNEL_ID, collections: SECRET_COLS, editors }) : main;
+  const storeOf = col => MAIN_COLS.includes(col) ? main : sec;
 
-const ROLES={cam:"ตากล้อง",ast:"ผู้ช่วย",mu:"ช่างแต่งหน้า",van:"รถตู้"},RORD=["cam","ast","mu","van"];
-const DEFP=[["บาส","cam"],["ฟัน","cam"],["แบงค์","cam"],["ป่าน","cam"],["โบ๊ท","cam"],["นัท","cam"],["แบงค์นอก","cam","แบงค์ (นอก)"],["ก็อต","ast"],["บิ๊ก","ast"],["เบส","ast"],["บอส","ast"],["ซุป","ast"]];
-const DEFCAM=DEFP.filter(p=>p[1]=="cam").map(p=>p[0]);
-const DK={"บาส":"bas","ฟัน":"fun","แบงค์":"bank","ป่าน":"parn","โบ๊ท":"boat","นัท":"nat","แบงค์นอก":"bankx","ก็อต":"got","บิ๊ก":"big","เบส":"best","บอส":"boss","ซุป":"soup"},KD=Object.fromEntries(Object.entries(DK).map(([a,b])=>[b,a]));const dk=id=>DK[id]||id,fk=k=>KD[k]||k;
-const NEED={per:[3,1],yin:[2,2],etc:[3,1]};
-const CUT="2026-12-10";
-const MON=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
-const MS=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],WD=["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."];
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pad=n=>String(n).padStart(2,"0");
-const now=new Date(),TODAY=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
-{let s=7,h="";const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<28;i++){const x=(r()*100).toFixed(1),y=(r()*100).toFixed(1),z=(6+r()*14).toFixed(0),c=["#41FFA7","#ffffff","#73f5db","#d5afe0","#FF7E00"][i%5];h+=`<svg x="${x}%" y="${y}%" width="${z}" height="${z}" viewBox="0 0 24 24" overflow="visible"><use href="${i%3?"#spark":"#star"}" fill="${c}" opacity=".85"/></svg>`}$("sky").innerHTML=h}
+  /* what the artifact's database held, per collection: {id: data} */
+  function current(col) {
+    const st = storeOf(col), o = {};
+    if (col === "shoots") for (const a of st.docs("archive")) if (a.rows && typeof a.rows === "object") for (const id in a.rows) o[id] = a.rows[id];
+    for (const d of st.docs(col)) { const { id, ...data } = d; o[id] = data; }
+    return o;
+  }
+  const snapOf = col => { const o = current(col); return { docs: Object.entries(o).map(([id, d]) => ({ id, exists: true, data: () => d })) }; };
+  const last = new Map();
+  function publishAll() {
+    const ms = main.state;
+    const blocked = ms.phase === "nochannel" || ms.phase === "restricted";
+    lock.hidden = !blocked; app.hidden = blocked;
+    for (const [col, set] of listeners) {
+      if (!storeOf(col).state.loaded) continue;
+      const snap = snapOf(col), key = JSON.stringify(snap.docs.map(d => [d.id, d.data()]));
+      if (last.get(col) === key) continue; last.set(col, key);
+      for (const cb of set) try { cb(snap); } catch (e) { console.error("CAMQ snapshot", col, e); }
+    }
+  }
+  const wait = (st, ms) => new Promise(ok => { const t0 = Date.now(); const tick = () => { if (dead) return ok(); const s = st.state; if ((s.loaded && (!s.canWrite || s.me || s.editor)) || s.phase === "nochannel" || s.phase === "restricted" || Date.now() - t0 > ms) return ok(); setTimeout(tick, 150); }; tick(); });
 
-/* ---------- data: two stores (or one, when the private channel is the main channel) ---------- */
-const editors=EDITORS.map(toHex).filter(Boolean);
-const split=!!PRIVATE_CHANNEL_ID&&PRIVATE_CHANNEL_ID!==CHANNEL_ID;
-let dead=false,pendingDraw=false;
-const changed=()=>{if(dead||pendingDraw)return;pendingDraw=true;queueMicrotask(()=>{pendingDraw=false;if(!dead)sync()})};
-const main=createStore(relay,changed,{channelId:CHANNEL_ID,collections:split?MAIN_COLS:MAIN_COLS.concat(SECRET_COLS),editors});
-const sec=split?createStore(relay,changed,{channelId:PRIVATE_CHANNEL_ID,collections:SECRET_COLS,editors}):main;
-const storeOf=col=>MAIN_COLS.includes(col)?main:sec;
-const byId=(st,col,key)=>{const o={};for(const d of st.docs(col)){const {id,...data}=d;o[key?key(id):id]=data}return o};
+  /* the artifact's database, on the stores */
+  const db = {
+    collection: col => ({
+      onSnapshot(cb) { let set = listeners.get(col); if (!set) listeners.set(col, set = new Set()); set.add(cb); last.delete(col); changed(); return () => set.delete(cb); },
+      async get() { return snapOf(col); },
+    }),
+    doc(path) {
+      const i = path.indexOf("/"), col = path.slice(0, i), id = path.slice(i + 1), st = storeOf(col);
+      return {
+        async get() { const d = current(col)[id]; return { exists: !!d, id, data: () => d }; },
+        async set(data) { const clean = JSON.parse(JSON.stringify(data)); await st.change(col, id, h => h && JSON.stringify(h) === JSON.stringify(clean) ? h : clean); },
+        async delete() {
+          if (col === "shoots" && current("archive")) { const inArchive = main.docs("archive").some(a => a.rows && id in a.rows); if (inArchive) { await st.change(col, id, () => ({ del: true })); return; } }
+          await st.remove(col, id);
+        },
+      };
+    },
+  };
+  const user = { async isOwner() { await wait(main, 15000); const s = main.state; return !!(s.canWrite && s.editor && s.loaded); } };
+  const saveFile = async ({ filename, data }) => {
+    const blob = data instanceof Blob ? data : new Blob([data]), url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = filename; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+  };
+  const claude = { use: async k => k === "db" ? db : k === "user" ? user : k === "downloads" ? { save: saveFile } : null };
 
-/* people: public roster (names, roles) + private contact details */
-let pOver={},crew={},P={};
-const mergeP=()=>{P={};DEFP.forEach(([id,role,name],i)=>P[id]={id,name:name||id,role,ord:i});
- for(const id in pOver){const o=pOver[id];P[id]={...(P[id]||{ord:1e3}),...o,id,name:o.name||(P[id]&&P[id].name)||id,role:ROLES[o.role]?o.role:((P[id]&&P[id].role)||"cam")}}};
-const lb=v=>(P[v]&&P[v].name)||v;
-const pool=role=>Object.values(P).filter(p=>p.role==role&&!p.del).sort((a,b)=>a.ord-b.ord);
-const toSlots=c=>{const cam=[],ast=[];(c||[]).forEach(n=>(DEFCAM.includes(n)?cam:ast).push(n));return{cam,ast}};
-const norm=(id,o)=>{const sl=o.cam||o.ast?{cam:[...(o.cam||[])],ast:[...(o.ast||[])]}:toSlots(o.c);const x=!!o.x;
- return{id,d:o.d||"",e:o.e||"",p:NEED[o.p]?o.p:"etc",t:o.t||"",j:o.j||"",cam:sl.cam,ast:sl.ast,r:o.r??o.n??"",x,ok:!x&&(o.ok??((o.d||"")<CUT))}};
-let archived={},over={},rows=[],ready=false,year=null,view=pref.get("view")=="f"?"f":"q",filt="all",rfilt="all",q="",editId=null,undo=null,dirEdit=null,own=false,ownS=false,seeS=false,blobs={tpl:{},idc:{},wht:{}},bcache={},rPid=null;
-const merge=()=>{const all={};for(const id in over){const o=over[id];if(!o.del)all[id]=norm(id,o)}
- rows=Object.values(all).filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.d)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(a.id<b.id?1:-1))};
-const be=r=>+r.d.slice(0,4)+543;
-const years=()=>{const s=new Set(rows.map(be));s.add(+TODAY.slice(0,4)+543);return[...s].sort((a,b)=>b-a)};
-const people=r=>[...r.cam,...r.ast].filter(Boolean);
-const locked=r=>r.ok||r.x;
-const fmtD=r=>{const [y,m,d]=r.d.split("-").map(Number),w=WD[new Date(y,m-1,d).getDay()];
- if(r.e){const ed=+r.e.slice(8,10),em=+r.e.slice(5,7);return `${d}${em!=m?" "+MS[m-1]:""}–${ed} ${MS[em-1]}<small>หลายวัน</small>`}
- return `${d} ${MS[m-1]}<small>${w}</small>`};
-function status(t,c){const s=$("sync");s.className="sync "+(c||"");s.lastElementChild.textContent=t}
-const busy=()=>{const a=SR.activeElement;return a&&a.matches&&a.matches("input[data-rm],input[data-jc],select[data-k]")};
-let importing=false;
-/** Reads both stores into the page's own variables, then redraws. */
-function sync(){const ms=main.state,ss=sec.state;
- archived={};for(const a of main.docs("archive"))if(a.rows&&typeof a.rows=="object")Object.assign(archived,a.rows);
- over={...archived,...byId(main,"shoots")};pOver=byId(main,"people",fk);crew=byId(sec,"crew",fk);
- for(const c of ["tpl","idc","wht"])blobs[c]=byId(sec,c);
- ready=ms.loaded;own=ms.canWrite&&ms.editor&&ready;seeS=ss.loaded;ownS=ss.canWrite&&ss.editor&&seeS;
- app.classList.toggle("ro",!own);
- mergeP();merge();
- const shut=!ms.loaded&&(ms.phase=="nochannel"||ms.phase=="restricted");
- $("lockView").hidden=!shut;
- if(!importing){
-  if(ms.phase=="live")status(own?"ข้อมูลล่าสุด · แชร์ร่วมกัน":"ข้อมูลล่าสุด · ดูได้อย่างเดียว","ok");
-  else if(shut)status("ไม่มีสิทธิ์เข้าถึง","bad");
-  else if(ms.phase=="offline")status("ออฟไลน์ · กำลังรอเชื่อมต่อ","bad");
-  else if(ms.phase=="error")status("โหลดข้อมูลไม่ได้ · กำลังลองใหม่","bad");
-  else status(ms.loaded?"กำลังซิงก์…":"กำลังเชื่อมต่อ…","")}
- $("dirNote").textContent=!seeS?(split?"ข้อมูลติดต่อ บัญชี บัตรประชาชน และใบเสร็จ เห็นเฉพาะผู้ดูแลตาราง":"กำลังโหลดข้อมูลติดต่อ…"):own?"ตากล้องและผู้ช่วยที่เพิ่มที่นี่จะขึ้นใน drop-down ของตารางคิวทันที":"ดูได้อย่างเดียว";
- $("io").hidden=!(own&&ownS);
- if($("rdlg").classList.contains("on"))renderRcpt();
- if(!busy()&&!dirEdit)render()}
+  /* the page globals the artifact touches, pointed at the shadow root */
+  const PDFHOST = "position:fixed;left:-20000px;top:0;background:#fff;color:#000";
+  const fakeHead = { appendChild(s) { // the artifact loads its PDF libraries from a CDN: they are bundled here instead
+    if (s && s.tagName === "SCRIPT") { setTimeout(() => { try { loadVendor(); s.onload && s.onload(); } catch (e) { s.onerror && s.onerror(e); } }, 0); return s; }
+    return document.head.appendChild(s); } };
+  const fakeBody = { classList: app.classList, appendChild(n) { if (n && n.className === "pdfhost") n.style.cssText = PDFHOST; return document.body.appendChild(n); } };
+  const doc = {
+    getElementById: id => SR.getElementById(id), querySelectorAll: s => SR.querySelectorAll(s), querySelector: s => SR.querySelector(s),
+    addEventListener: (t, f, o) => SR.addEventListener(t, f, o), removeEventListener: (t, f, o) => SR.removeEventListener(t, f, o),
+    createElement: t => document.createElement(t), createElementNS: (n, t) => document.createElementNS(n, t),
+    get activeElement() { return SR.activeElement; }, get fonts() { return document.fonts; }, head: fakeHead, body: fakeBody,
+  };
+  const loc = { get hash() { const h = pref.get("hash"); return h ? "#" + h : ""; }, set hash(v) { pref.set("hash", String(v).replace(/^#/, "")); } };
+  const win = { claude, get docx() { return globalThis.docx; }, get html2canvas() { return globalThis.html2canvas; }, get JSZip() { return globalThis.JSZip; }, __LIBS: ["jszip", "docx-preview", "html2canvas"] };
+  const scrollTo = (x, y) => host.scrollTo ? host.scrollTo(x || 0, y || 0) : 0;
+  runArtifact(doc, win, loc, scrollTo);
 
-function renderTabs(){const ys=years(),cy=+TODAY.slice(0,4)+543;if(!ys.includes(year))year=ys.includes(cy)?cy:ys[0];
- $("tabs").innerHTML=ys.map(y=>`<button class="tab" role="tab" data-y="${y}" aria-selected="${view=="q"&&y==year}">${y}</button>`).join("")
-  +`<button class="tab fl" role="tab" data-v="f" aria-selected="${view=="f"}"><svg viewBox="0 0 24 24"><use href="#star"/></svg>ข้อมูล Freelance</button>`}
-function renderStats(yr){const live=yr.filter(r=>!r.x),full=live.filter(r=>people(r).length>=4).length;
- $("stT").textContent="สถิติปี "+year;
- $("figs").innerHTML=[[live.length,"คิวทั้งหมด"],[live.filter(r=>r.p=="per").length,"Perspective"],[live.filter(r=>r.p=="yin").length,"ยินดี"],[live.length?Math.round(full/live.length*100)+"%":"–","ครบ 4 pax"]]
-  .map(([n,l])=>`<div class="fig1"><div class="num">${n}</div><span>${l}</span></div>`).join("");
- const cnt=id=>live.filter(r=>people(r).includes(id)).length,chips=(l,a)=>l.map(p=>{const v=cnt(p.id);return `<span class="pc${a?" a":""}${v?"":" z"}">${esc(p.name)}<em>${v}</em></span>`}).join("");
- $("ppl").innerHTML=`<b>ตากล้อง</b>${chips(pool("cam"))}<span class="br"></span><b>ผู้ช่วยตากล้อง</b>${chips(pool("ast"),1)}`}
-const PRN='<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>';
-function renderDir(){const act=own&&ownS;
- $("roleChips").innerHTML=[["all","ทั้งหมด"],...RORD.map(r=>[r,ROLES[r]])].map(([r,l])=>`<button class="chip" data-rf="${r}" aria-pressed="${rfilt==r}">${l}</button>`).join("")+(act?`<button class="add" data-dadd>+ เพิ่มฟรีแลนซ์</button>`:"");
- const list=Object.values(P).filter(p=>!p.del&&(rfilt=="all"||p.role==rfilt)).sort((a,b)=>RORD.indexOf(a.role)-RORD.indexOf(b.role)||a.ord-b.ord);
- const v=x=>x?esc(x):'<span class="em">–</span>';
- const h=list.map(p=>{const c=crew[p.id]||{},img=blobs.idc[dk(p.id)];
-  return `<tr><td class="nm">${esc(p.name)}</td><td>${c.th?esc((c.ti||"")+c.th):v("")}</td><td>${v(c.en)}</td><td><span class="role ${p.role}">${ROLES[p.role]}</span></td><td>${v(c.phone)}</td><td>${v(c.bank)}</td><td>${v(c.acct)}${c.acct?` <button class="mini" data-copy="${esc(c.acct)}">คัดลอก</button>`:""}</td><td class="idc">${v(c.idno)}${c.addr?`<span class="ok1" title="${esc(c.addr)}">ที่อยู่</span>`:""}${img?'<span class="ok1">รูปบัตร</span>':""}</td><td class="acts2">${act?`<button class="mini pr" data-rcpt="${esc(p.id)}" title="ใบเสร็จและหนังสือรับรองหัก ณ ที่จ่าย" aria-label="ใบเสร็จ ${esc(p.name)}">${PRN}ใบเสร็จ</button> <button class="mini" data-dedit="${esc(p.id)}">แก้ไข</button> <button class="mini del" data-ddel="${esc(p.id)}">ลบ</button>`:""}</td></tr>`}).join("");
- $("dir").innerHTML=h||`<tr><td colspan="9" class="em">ยังไม่มีรายชื่อในหมวดนี้</td></tr>`}
-const STAR='<svg viewBox="0 0 24 24"><use href="#star"/></svg>';
-function render(){renderTabs();const shut=!$("lockView").hidden;
- $("qView").hidden=shut||view!="q";$("fView").hidden=shut||view!="f";if(shut)return;if(view=="f"){renderDir();return}
- const yr=rows.filter(r=>be(r)==year);renderStats(yr);
- const ql=q.trim().toLowerCase();
- const vis=yr.filter(r=>(filt=="all"||r.p==filt)&&(!ql||(r.t+" "+(r.j||"")+" "+r.r+" "+people(r).map(lb).join(" ")).toLowerCase().includes(ql)));
- const nextId=([...rows].reverse().find(r=>r.d>=TODAY&&!r.x)||{}).id;
- const head=`<thead><tr><th>วันที่</th><th style="text-align:left">รายการ / ตอน</th><th>Job Code</th><th class="c">ตากล้อง 1</th><th class="c">ตากล้อง 2</th><th class="c">ตากล้อง 3</th><th class="a">ผู้ช่วย 1</th><th class="a">ผู้ช่วย 2</th><th>4 pax</th><th>Confirm</th><th>Remark</th></tr></thead>`;
- const sel=(r,kind,i)=>{const v=r[kind][i]||"",need=NEED[r.p][kind=="cam"?0:1],cls=`s${kind=="ast"?" a":""}`;
-  if(locked(r)||!own)return `<td class="${cls}">${v?`<span class="who">${esc(lb(v))}</span>`:'<span class="off">–</span>'}</td>`;
-  const pl=pool(kind).map(p=>p.id),taken=people(r),opts=[...pl,...(v&&!pl.includes(v)?[v]:[])];
-  return `<td class="${cls}"><select data-id="${esc(r.id)}" data-k="${kind}" data-i="${i}" class="${v?"set":""}${i>=need?" xtra":""}" aria-label="${kind=="cam"?"ตากล้อง":"ผู้ช่วย"} ${i+1}${i>=need?" (ช่องเสริม)":""}"><option value="">—</option>${opts.map(n=>`<option value="${esc(n)}" ${n==v?"selected":""} ${n!=v&&taken.includes(n)?"disabled":""}>${esc(lb(n))}</option>`).join("")}</select></td>`};
- const tr=r=>{const c=people(r).length,st=r.x?"x":r.ok?"ok":"",tot=Math.max(4,c);
-  return `<tr class="${r.p}${r.x?" x":""}${r.id==nextId?" next":""}"><td class="date">${fmtD(r)}</td>
-  <td class="det"><button data-ed="${esc(r.id)}" title="${locked(r)?"กดปุ่มท้ายเทปจนกลับเป็น Confirm ก่อนจึงแก้ไขได้":"แก้ไขรายละเอียด"}"><span class="t"><span class="pg ${r.p}">${r.p=="per"?"PER":r.p=="yin"?"ยินดี":"อื่น ๆ"}</span>${esc(r.t)}</span>${r.x?'<span class="tag c">ยกเลิก</span>':""}${r.id==nextId?'<span class="tag">คิวถัดไป</span>':""}</button></td>
-  <td class="jc">${own?`<input data-jc="${esc(r.id)}" value="${esc(r.j||"")}" placeholder="+" class="${r.j?"on":""}" aria-label="Job Code">`:r.j?`<span class="jcb">${esc(r.j)}</span>`:""}</td>
-  ${[0,1,2].map(i=>sel(r,"cam",i)).join("")}${[0,1].map(i=>sel(r,"ast",i)).join("")}
-  <td class="pax"><span class="stars" title="${c} คน${c>4?" (เกิน "+(c-4)+")":""}" aria-label="${c} คน">${Array.from({length:tot},(_,i)=>STAR.replace("<svg",`<svg class="${i<c?"on":""}${i>=4?" ex":""}"`)).join("")}</span></td>
-  <td class="ok"><button class="okb ${st}" data-ok="${esc(r.id)}" ${own?"":"disabled"} title="คลิกเพื่อเปลี่ยน: Confirm → Confirmed → Canceled → Confirm">${STAR}${st=="ok"?"Confirmed":st=="x"?"Canceled":"Confirm"}</button></td>
-  <td class="rm"><input data-rm="${esc(r.id)}" value="${esc(r.r)}" placeholder="-" aria-label="Remark" ${own?"":"readonly"}></td></tr>`};
- const byM={};vis.forEach(r=>(byM[+r.d.slice(5,7)]??=[]).push(r));
- const ms=Object.keys(byM).map(Number).sort((a,b)=>b-a);
- $("list").innerHTML=ms.length?ms.map(m=>{const l=byM[m],live=l.filter(r=>!r.x);
-  return `<section class="month"><h2><span class="mn">${MON[m-1]} ${year}</span><small>${live.length} คิว · ครบ 4 pax ${live.filter(r=>people(r).length>=4).length} · Confirmed ${l.filter(r=>r.ok).length}${l.some(r=>r.x)?" · Canceled "+l.filter(r=>r.x).length:""}</small></h2><div class="scroll"><table class="bk">${head}<tbody>${l.map(tr).join("")}</tbody></table></div></section>`}).join("")
-  :`<div class="empty">${ready?`ไม่มีคิวที่ตรงกับตัวกรองในปี ${year}`:"กำลังโหลดข้อมูล…"}</div>`}
-let toastT=0;
-function toast(t,u){undo=u||null;$("toastT").textContent=t;$("undoBtn").style.display=u?"":"none";const el=$("toast");el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),5000)}
-const errText=e=>e&&e.code=="denied"?"คุณมีสิทธิ์ดูอย่างเดียว แก้ไขข้อมูลไม่ได้":e&&e.code=="offline"?"ยังไม่ได้เชื่อมต่อ ลองอีกครั้ง":e&&e.code=="too_large"?"ข้อมูลใหญ่เกินไป":"บันทึกไม่สำเร็จ ลองอีกครั้ง"+(e&&e.message?" ("+String(e.message).slice(0,120)+")":"");
-/** Saves one shoot: the whole record, or a delete when `del` is set. */
-async function save(r,prev,msg,keep){const {id,...data}=r;
- if(data.del)delete over[id];else over[id]=data;merge();if(!keep)render();
- if(msg)toast(msg,prev?()=>save(prev,null,"เลิกทำแล้ว"):null);
- status("กำลังบันทึก…");
- try{if(data.del&&archived[id])await main.change("shoots",id,()=>({del:true}));else if(data.del)await main.remove("shoots",id);else await main.change("shoots",id,h=>h&&JSON.stringify(h)===JSON.stringify(data)?h:data);status("บันทึกแล้ว · ข้อมูลร่วมกัน","ok")}
- catch(e){console.error("CAMQ save",e);status("บันทึกไม่สำเร็จ","bad");toast(errText(e));sync()}}
-const find=id=>rows.find(r=>r.id==id);
-const copy=r=>({id:r.id,d:r.d,e:r.e||"",p:r.p,t:r.t,j:r.j||"",cam:[...r.cam],ast:[...r.ast],r:r.r||"",x:!!r.x,ok:!!r.ok});
-const guard=()=>{if(!own){toast("ดูได้อย่างเดียว · แก้ไขได้เฉพาะผู้ดูแลตาราง");return false}if(!ready){toast("รอโหลดข้อมูลล่าสุดสักครู่…");return false}return true};
-SR.addEventListener("change",e=>{const s=e.target.closest("select[data-k]");if(!s)return;if(!guard()){render();return}
- const r=find(s.dataset.id);if(!r||locked(r)){render();return}const prev=copy(r),nr=copy(r),k=s.dataset.k,i=+s.dataset.i;
- const arr=nr[k];while(arr.length<i)arr.push("");arr[i]=s.value;nr[k]=arr.map(x=>x||"");while(nr[k].length&&!nr[k][nr[k].length-1])nr[k].pop();
- const c=people(nr).length;s.blur();save(nr,prev,`${s.value?lb(s.value)+" ไปเทปนี้":"ลบชื่อออกแล้ว"} (${c} คน${c>4?" · เกิน "+(c-4):""})`)});
-SR.addEventListener("focusout",e=>{const i=e.target.closest("input[data-rm]");if(!i)return;const r=find(i.dataset.rm);if(!r||(r.r||"")==i.value.trim())return;if(!guard())return;
- const nr=copy(r);nr.r=i.value.trim();save(nr,copy(r),"บันทึก Remark แล้ว",true)});
-SR.addEventListener("focusout",e=>{const i=e.target.closest("input[data-jc]");if(!i)return;const r=find(i.dataset.jc),v=i.value.trim();if(!r||(r.j||"")==v)return;if(!guard()){i.value=r.j||"";return}
- const nr=copy(r);nr.j=v;i.classList.toggle("on",!!v);save(nr,copy(r),v?"บันทึก Job Code แล้ว":"ลบ Job Code แล้ว",true)});
-SR.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.matches("input[data-rm],input[data-jc]"))e.target.blur();if(e.key=="Escape"){closeDlg();$("rdlg").classList.remove("on");if($("pdlg").classList.contains("on"))closePerson()}});
-async function putPerson(id,p,c){pOver[id]=p;if(c)crew[id]=c;mergeP();render();
- try{await main.change("people",dk(id),()=>p);if(c)await sec.change("crew",dk(id),()=>c);return true}
- catch(e){console.error("CAMQ person",e);toast(errText(e));sync();return false}}
-SR.addEventListener("click",e=>{
- const ok=e.target.closest("[data-ok]");if(ok){if(!guard())return;const r=find(ok.dataset.ok);if(!r)return;const nr=copy(r);
-  if(!r.ok&&!r.x){nr.ok=true;nr.x=false}else if(r.ok){nr.ok=false;nr.x=true}else{nr.ok=false;nr.x=false}
-  save(nr,copy(r),nr.ok?"Confirmed แล้ว · ล็อกทีมงานคิวนี้":nr.x?"Canceled · ยกเลิกเทปนี้แล้ว":"กลับไปเลือกใหม่ได้แล้ว");return}
- const ed=e.target.closest("[data-ed]");if(ed){const r=find(ed.dataset.ed);if(r&&locked(r)){toast("คิวนี้ล็อกอยู่ · กดปุ่มท้ายเทปจนกลับเป็น Confirm ก่อนจึงแก้ไขได้");return}openDlg(ed.dataset.ed);return}
- const tb=e.target.closest(".tab");if(tb){if(tb.dataset.v=="f")view="f";else{view="q";year=+tb.dataset.y}pref.set("view",view);render();host.scrollTop=0;return}
- const ch=e.target.closest(".chip[data-f]");if(ch){filt=ch.dataset.f;SR.querySelectorAll(".chip[data-f]").forEach(b=>b.setAttribute("aria-pressed",b==ch));render();return}
- const rf=e.target.closest("[data-rf]");if(rf){rfilt=rf.dataset.rf;renderDir();return}
- const cp=e.target.closest("[data-copy]");if(cp){navigator.clipboard?.writeText(cp.dataset.copy).then(()=>toast("คัดลอกเลขบัญชีแล้ว"),()=>toast("คัดลอกไม่ได้ · กดค้างที่เลขเพื่อคัดลอก"));return}
- if(e.target.closest("[data-dadd]")){openPerson("new");return}
- const de=e.target.closest("[data-dedit]");if(de){$("rdlg").classList.remove("on");openPerson(de.dataset.dedit);return}
- const rc=e.target.closest("[data-rcpt]");if(rc){openRcpt(rc.dataset.rcpt);return}
- const dd=e.target.closest("[data-ddel]");if(dd){const id=dd.dataset.ddel,p=P[id];if(!p)return;
-  if(dd.dataset.sure!=="1"){dd.dataset.sure="1";dd.textContent="ยืนยันลบ?";setTimeout(()=>{if(dd.isConnected){dd.dataset.sure="";dd.textContent="ลบ"}},3000);return}
-  const prev={name:p.name,role:p.role,ord:p.ord};putPerson(id,{...prev,del:true}).then(ok=>{if(ok)toast("ลบ "+p.name+" ออกจากรายชื่อแล้ว",()=>putPerson(id,prev))});return}
-});
-$("q").addEventListener("input",e=>{q=e.target.value;render()});
-$("undoBtn").addEventListener("click",()=>{const u=undo;undo=null;$("toast").classList.remove("on");if(u)u()});
-function openDlg(id){if(!guard())return;editId=id;const r=id?find(id):null;
- $("dlgT").textContent=r?"แก้ไขคิว":"เพิ่มคิว";$("delBtn").style.display=r?"":"none";$("delBtn").textContent="ลบคิว";delete $("delBtn").dataset.sure;
- $("fD").value=r?r.d:TODAY;$("fE").value=r?r.e||"":"";$("fP").value=r?r.p:"per";$("fT").value=r?r.t:"";$("fJ").value=r?r.j||"":"";
- $("dlg").classList.add("on");$("fT").focus()}
-function closeDlg(){$("dlg").classList.remove("on")}
-$("cancelBtn").onclick=closeDlg;$("addBtn").onclick=()=>openDlg(null);
-$("dlg").addEventListener("click",e=>{if(e.target==$("dlg"))closeDlg()});
-$("frm").addEventListener("submit",e=>{e.preventDefault();const old=editId?find(editId):null;
- const r={...(old?copy(old):{cam:[],ast:[],r:"",ok:false,x:false}),id:editId||"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d:$("fD").value,e:$("fE").value>$("fD").value?$("fE").value:"",p:$("fP").value,t:$("fT").value.trim(),j:$("fJ").value.trim()};
- if(!r.d||!r.t)return;closeDlg();year=be(r);save(r,old?copy(old):null,old?"แก้ไขคิวแล้ว":"เพิ่มคิวแล้ว")});
-$("delBtn").addEventListener("click",()=>{const b=$("delBtn");if(!b.dataset.sure){b.dataset.sure=1;b.textContent="กดอีกครั้งเพื่อลบ";return}
- const r=find(editId);closeDlg();if(r)save({...copy(r),del:true},copy(r),"ลบคิวแล้ว")});
+  /* import: a backup or an artifact export, for Tun and Jumu. Past shoots go into one record per
+   * year: Buzz holds at most 256 unconfirmed sends per device, so a full import is ~60 sends. */
+  const expBtn = SR.getElementById("expBtn");
+  if (expBtn) {
+    const lab = document.createElement("label"); lab.className = expBtn.className; lab.id = "impL"; lab.hidden = true;
+    lab.innerHTML = `<span>นำเข้าข้อมูล (JSON)</span><input type="file" accept=".json,application/json" multiple hidden>`;
+    const grp = document.createElement("span"); grp.style.cssText = "display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto";
+    expBtn.replaceWith(grp); grp.append(expBtn, lab);
+    const sync = () => { lab.hidden = expBtn.hidden || !(main.state.editor && sec.state.editor); };
+    new MutationObserver(sync).observe(expBtn, { attributes: true, attributeFilter: ["hidden"] }); sync();
+    const span = lab.querySelector("span"), inp = lab.querySelector("input");
+    inp.addEventListener("change", async () => {
+      const files = [...inp.files]; inp.value = ""; if (!files.length || lab.dataset.busy) return; lab.dataset.busy = "1";
+      try { const r = await importFiles(files, (i, n) => { span.textContent = `กำลังนำเข้า ${i}/${n}…`; }); span.textContent = r.fail ? `นำเข้าไม่สำเร็จ ${r.fail} รายการ · ลองใหม่` : `นำเข้าครบ ${r.n} รายการแล้ว`; }
+      catch (e) { console.error("CAMQ import", e); span.textContent = "นำเข้าไม่สำเร็จ · " + String(e.message || e).slice(0, 80); }
+      delete lab.dataset.busy; setTimeout(() => { span.textContent = "นำเข้าข้อมูล (JSON)"; }, 8000);
+    });
+  }
+  async function importFiles(files, progress) {
+    const merged = {};
+    for (const f of files) {
+      const o = JSON.parse(await f.text()), src = o && o.collections && typeof o.collections === "object" ? o.collections : o;
+      for (const col of MAIN_COLS.concat(SECRET_COLS)) {
+        const v = src && src[col]; if (!v) continue; const m = merged[col] ??= {};
+        const put = (id, d) => { if (id == null || !d || typeof d !== "object") return; const { id: _x, ...data } = d; m[String(id)] = data; };
+        if (Array.isArray(v)) v.forEach(x => x && put(x.id ?? x.key, x.data && typeof x.data === "object" && !Array.isArray(x.data) ? x.data : x));
+        else for (const id in v) put(id, v[id] && v[id].data && typeof v[id].data === "object" && Object.keys(v[id]).every(k => ["data", "version", "updatedAt", "id"].includes(k)) ? v[id].data : v[id]);
+      }
+    }
+    const sh = merged.shoots ??= {};
+    for (const a of Object.values(merged.archive || {})) if (a && a.rows) for (const id in a.rows) if (!(id in sh)) sh[id] = a.rows[id];
+    const ar = merged.archive = {}, live = new Set(main.docs("shoots").map(x => x.id));
+    for (const a of main.docs("archive")) if (a.rows) ar[a.id] = { rows: { ...a.rows } }; // keep what is there; the file adds to it
+    for (const id of Object.keys(sh)) { const d = sh[id]; if (d.del || !/^\d{4}-/.test(d.d || "") || d.d >= CUT_DAY) continue; (ar["y" + d.d.slice(0, 4)] ??= { rows: {} }).rows[id] = d; if (!live.has(id)) delete sh[id]; }
+    const jobs = [];
+    for (const col of ["tplpart", "idcpart", "whtpart", "tpl", "idc", "wht", "people", "crew", "archive", "shoots"]) for (const id in merged[col] || {}) jobs.push([col, id, merged[col][id]]);
+    let fail = 0, i = 0;
+    for (const [col, id, data] of jobs) {
+      progress(++i, jobs.length);
+      try { const st = storeOf(col); if (col === "shoots" && data.del) await db.doc("shoots/" + id).delete(); else await st.change(col, id, h => h && JSON.stringify(h) === JSON.stringify(data) ? h : data); }
+      catch (e) { fail++; console.error("CAMQ import", col, id, e); }
+    }
+    return { n: jobs.length, fail };
+  }
 
-/* ---------- files kept in the channel: base64 split over records ---------- */
-const RTXT={cam:"ตากล้อง",ast:"ผู้ช่วยตากล้อง",mu:"ช่างแต่งหน้า",van:"รถตู้"};
-const WHTQ=[["1","1 คิว"],["15","1.5 คิว"]];
-const b2Text=(p,r)=>`ค่าจ้าง${RTXT[p.role]||ROLES[p.role]||""} ${r.p=="per"?"รายการ Perspective ตอน ":r.p=="yin"?"รายการยินดี ตอน ":""}${r.t}`.replace(/\s+/g," ").trim();
-const b3Text=p=>p.role=="van"?"หักภาษี 1%":"หักภาษี 3%";
-const kb=n=>n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
-const toB64=buf=>{const u=buf instanceof Uint8Array?buf:new Uint8Array(buf);let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
-const fmtId=s=>{const d=String(s||"").replace(/\D/g,"");return d.length==13?`${d[0]} ${d.slice(1,5)} ${d.slice(5,10)} ${d.slice(10,12)} ${d[12]}`:String(s||"").trim()};
-const master=()=>blobs.tpl.master?"master":blobs.tpl[dk(rPid)]?dk(rPid):null;
-async function putBlob(coll,key,u8,meta,prog){const b64=toB64(u8),ver=Date.now().toString(36),n=Math.max(1,Math.ceil(b64.length/PART_CHARS));
- for(let i=0;i<n;i++){prog&&prog(i+1,n);const d=b64.slice(i*PART_CHARS,(i+1)*PART_CHARS);await sec.change(coll+"part",`${key}-${ver}-${i}`,()=>({d}))}
- const old=blobs[coll][key];await sec.change(coll,key,()=>({...meta,parts:n,ver,at:new Date().toISOString()}));bcache[coll+key+ver]=b64;
- blobs[coll][key]={...meta,parts:n,ver};
- if(old&&old.ver&&old.ver!=ver)for(let i=0;i<old.parts;i++)sec.remove(coll+"part",`${key}-${old.ver}-${i}`).catch(()=>{})}
-async function getBlob(coll,key){const t=blobs[coll][key];if(!t)throw new Error("ยังไม่มีไฟล์");const ck=coll+key+t.ver;if(bcache[ck])return bcache[ck];
- const parts=byId(sec,coll+"part");let s="";for(let i=0;i<t.parts;i++){const p=parts[`${key}-${t.ver}-${i}`];if(!p||typeof p.d!="string")throw new Error("ไฟล์ยังโหลดไม่ครบ ลองอีกครั้ง");s+=p.d}
- return bcache[ck]=s}
-async function shrinkImg(file){let bmp;try{bmp=await createImageBitmap(file)}catch(e){throw new Error("เปิดรูปนี้ไม่ได้ ใช้ไฟล์ JPG หรือ PNG")}
- const s=Math.min(1,1400/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
- const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
- const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.88));return{u8:new Uint8Array(await b.arrayBuffer()),w:c.width,h:c.height}}
-/* minimal .docx (zip) reader/writer using the browser's own deflate */
-const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
-const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
-const pipeZ=async(u,s)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(s)).arrayBuffer());
-function unzipDir(u){const v=new DataView(u.buffer,u.byteOffset,u.byteLength);let e=u.length-22;while(e>=0&&v.getUint32(e,true)!=0x06054b50)e--;if(e<0)throw new Error("ไฟล์นี้ไม่ใช่เอกสาร Word");
- const cnt=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);const out=[];
- for(let i=0;i<cnt;i++){if(v.getUint32(p,true)!=0x02014b50)throw new Error("ไฟล์ Word เสีย");const nl=v.getUint16(p+28,true),el=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
-  const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl)),ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);
-  out.push({name,flag:v.getUint16(p+8,true)&~8,meth:v.getUint16(p+10,true),time:v.getUint16(p+12,true),date:v.getUint16(p+14,true),crc:v.getUint32(p+16,true),usz:v.getUint32(p+24,true),attr:v.getUint32(p+38,true),nameB:u.subarray(p+46,p+46+nl),data:u.subarray(ds,ds+v.getUint32(p+20,true))});p+=46+nl+el+cl}return out}
-async function zipRead(en){return en.meth==0?en.data:pipeZ(en.data,new DecompressionStream("deflate-raw"))}
-async function zipSet(en,raw){en.crc=crc32(raw);en.usz=raw.length;en.data=await pipeZ(raw,new CompressionStream("deflate-raw"));en.meth=8}
-function zipBuild(list){const parts=[],cen=[];let off=0;
- for(const e of list){const h=new Uint8Array(30),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,e.flag,true);v.setUint16(8,e.meth,true);v.setUint16(10,e.time,true);v.setUint16(12,e.date,true);v.setUint32(14,e.crc,true);v.setUint32(18,e.data.length,true);v.setUint32(22,e.usz,true);v.setUint16(26,e.nameB.length,true);
-  const c=new Uint8Array(46),w=new DataView(c.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,e.flag,true);w.setUint16(10,e.meth,true);w.setUint16(12,e.time,true);w.setUint16(14,e.date,true);w.setUint32(16,e.crc,true);w.setUint32(20,e.data.length,true);w.setUint32(24,e.usz,true);w.setUint16(28,e.nameB.length,true);w.setUint32(38,e.attr,true);w.setUint32(42,off,true);
-  parts.push(h,e.nameB,e.data);cen.push(c,e.nameB);off+=30+e.nameB.length+e.data.length}
- const cs=cen.reduce((a,b)=>a+b.length,0),z=new Uint8Array(22),v=new DataView(z.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,list.length,true);v.setUint16(10,list.length,true);v.setUint32(12,cs,true);v.setUint32(16,off,true);
- return new Blob([...parts,...cen,z],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})}
-const fromB64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
-const NS={w:"http://schemas.openxmlformats.org/wordprocessingml/2006/main",wp:"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing",a:"http://schemas.openxmlformats.org/drawingml/2006/main",pic:"http://schemas.openxmlformats.org/drawingml/2006/picture",r:"http://schemas.openxmlformats.org/officeDocument/2006/relationships"};
-function zipAdd(list,name,u8){const en={name,flag:0,meth:0,time:0,date:0x5A21,crc:crc32(u8),usz:u8.length,attr:0,nameB:new TextEncoder().encode(name),data:u8};const i=list.findIndex(e=>e.name==name);if(i>=0)list[i]=en;else list.push(en)}
-async function fillReceipt(b64,f){const list=unzipDir(fromB64(b64)),en=list.find(e=>e.name=="word/document.xml");if(!en)throw new Error("ไฟล์นี้ไม่ใช่เอกสาร Word");
- const W=NS.w,doc=new DOMParser().parseFromString(new TextDecoder().decode(await zipRead(en)),"application/xml");
- if(doc.getElementsByTagName("parsererror").length)throw new Error("อ่านไฟล์ Word ไม่ได้");
- const all=t=>[...doc.getElementsByTagNameNS(W,t)],txt=n=>[...n.getElementsByTagNameNS(W,"t")].map(t=>t.textContent).join("");
- const runRp=n=>n&&[...n.getElementsByTagNameNS(W,"rPr")].find(x=>x.parentNode.localName=="r"),markRp=n=>n&&[...n.getElementsByTagNameNS(W,"rPr")].find(x=>x.parentNode.localName=="pPr");
- const setP=(p,text,rp)=>{[...p.childNodes].forEach(c=>{if(c.localName!="pPr")p.removeChild(c)});const r=doc.createElementNS(W,"w:r");if(rp)r.appendChild(rp.cloneNode(true));
-  const t=doc.createElementNS(W,"w:t");t.setAttributeNS("http://www.w3.org/XML/1998/namespace","xml:space","preserve");t.textContent=text;r.appendChild(t);p.appendChild(r)};
- const setCell=(tc,text,rp)=>{const ps=[...tc.getElementsByTagNameNS(W,"p")];let p=ps[0];if(!p){p=doc.createElementNS(W,"w:p");tc.appendChild(p)}ps.slice(1).forEach(x=>x.parentNode.removeChild(x));setP(p,text,rp)};
- const paras=all("p"),findP=re=>paras.find(p=>re.test(txt(p)));
- /* name + ID on one line, address */
- const pn=findP(/ชื่อผู้รับเงิน/);
- if(pn){const rp=runRp(pn),sameId=/เลขที่บัตร/.test(txt(pn));
-  setP(pn,`ชื่อผู้รับเงิน ${f.name}`+(sameId?`      เลขที่บัตรประจำตัวประชาชน ${f.id}`:""),rp);
-  if(!sameId){const pi=findP(/เลขที่บัตรประจำตัวประชาชน/);if(pi)setP(pi,`เลขที่บัตรประจำตัวประชาชน ${f.id}`,runRp(pi))}}
- const pa=paras.find(p=>/^\s*ที่อยู่/.test(txt(p)));if(pa)setP(pa,`ที่อยู่ ${f.addr}`,runRp(pa));
- /* table: column under "รายการ" — row 2 = item, row 3 = tax */
- const grid=tr=>{let g=0;return[...tr.childNodes].filter(c=>c.localName=="tc").map(tc=>{const s=tc.getElementsByTagNameNS(W,"gridSpan")[0],n=s?+s.getAttributeNS(W,"val")||+s.getAttribute("w:val")||1:1,o={tc,g,n};g+=n;return o})};
- let done=false;
- for(const tbl of all("tbl")){const trs=[...tbl.childNodes].filter(c=>c.localName=="tr");if(trs.length<3)continue;
-  const hd=grid(trs[0]).find(c=>txt(c.tc).trim()=="รายการ");if(!hd)continue;
-  const at=tr=>grid(tr).find(c=>hd.g>=c.g&&hd.g<c.g+c.n),c2=at(trs[1]),c3=at(trs[2]);if(!c2||!c3)continue;
-  const base=runRp(c3.tc)||runRp(c2.tc)||markRp(c2.tc);setCell(c2.tc,f.b2,base);setCell(c3.tc,f.b3,base);done=true;break}
- if(!done){const one=all("tc").find(c=>txt(c).trim()=="1.");let t=one&&one.nextElementSibling;while(t&&t.localName!="tc")t=t.nextElementSibling;
-  if(!t)throw new Error("ไม่เจอช่อง รายการ ในตารางของฟอร์ม");setCell(t,f.b2,runRp(one)||markRp(t))}
- /* Job Code */
- if(f.job){const pj=findP(/Job\s*Code/i);if(pj){const s=txt(pj),m=s.match(/Job\s*Code\s*:?/i),e=m.index+m[0].length,rest=s.slice(e).replace(/^[\s.…_]*/,"");setP(pj,s.slice(0,e)+" "+f.job+(rest?" "+rest:""),runRp(pj))}}
- /* ID card picture, ~4 lines below the payer line, 5.4 cm high */
- if(f.img){const pp=findP(/ผู้จ่ายเงิน/);if(pp){const rid="rIdIdCard1",cy=1944000,cx=Math.round(cy*f.img.w/f.img.h);
-   const frag=new DOMParser().parseFromString(`<w:p xmlns:w="${NS.w}" xmlns:wp="${NS.wp}" xmlns:a="${NS.a}" xmlns:pic="${NS.pic}" xmlns:r="${NS.r}"><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="9101" name="ID card"/><a:graphic><a:graphicData uri="${NS.pic}"><pic:pic><pic:nvPicPr><pic:cNvPr id="9101" name="idcard.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`,"application/xml");
-   let anchor=pp;while(anchor.parentNode&&anchor.parentNode.localName!="body")anchor=anchor.parentNode;
-   /* drop empty paragraphs right after, so the page does not spill over */
-   let nx=anchor.nextElementSibling;while(nx&&nx.localName=="p"&&!txt(nx).trim()&&!nx.getElementsByTagNameNS(W,"sectPr").length&&!nx.getElementsByTagNameNS(W,"drawing").length){const k=nx.nextElementSibling;nx.parentNode.removeChild(nx);nx=k}
-   const ref=anchor.nextSibling,ins=n=>anchor.parentNode.insertBefore(n,ref);
-   for(let i=0;i<4;i++)ins(doc.createElementNS(W,"w:p"));ins(doc.importNode(frag.documentElement,true));
-   const re=list.find(e=>e.name=="word/_rels/document.xml.rels"),rd=new DOMParser().parseFromString(new TextDecoder().decode(await zipRead(re)),"application/xml"),RN="http://schemas.openxmlformats.org/package/2006/relationships";
-   [...rd.getElementsByTagNameNS(RN,"Relationship")].filter(x=>x.getAttribute("Id")==rid).forEach(x=>x.remove());
-   const rel=rd.createElementNS(RN,"Relationship");rel.setAttribute("Id",rid);rel.setAttribute("Type",NS.r+"/image");rel.setAttribute("Target","media/idcard_print.jpg");rd.documentElement.appendChild(rel);
-   await zipSet(re,new TextEncoder().encode(new XMLSerializer().serializeToString(rd)));
-   const ct=list.find(e=>e.name=="[Content_Types].xml"),cd=new DOMParser().parseFromString(new TextDecoder().decode(await zipRead(ct)),"application/xml"),CN="http://schemas.openxmlformats.org/package/2006/content-types";
-   if(![...cd.getElementsByTagNameNS(CN,"Default")].some(x=>x.getAttribute("Extension").toLowerCase()=="jpg")){const d=cd.createElementNS(CN,"Default");d.setAttribute("Extension","jpg");d.setAttribute("ContentType","image/jpeg");cd.documentElement.insertBefore(d,cd.documentElement.firstChild);await zipSet(ct,new TextEncoder().encode(new XMLSerializer().serializeToString(cd)))}
-   zipAdd(list,"word/media/idcard_print.jpg",f.img.u8)}}
- /* PDF only: the tick boxes are Word objects the renderer skips, so draw them as ☐ */
- if(f.boxes)for(const p of paras)for(const r of [...p.getElementsByTagNameNS(W,"r")]){const s=txt(r).trim();if(/^(เงินสด|เช็ค)/.test(s)){const b=r.cloneNode(true);[...b.childNodes].forEach(c=>{if(c.localName!="rPr")b.removeChild(c)});const t=doc.createElementNS(W,"w:t");t.setAttributeNS("http://www.w3.org/XML/1998/namespace","xml:space","preserve");t.textContent="☐ ";b.appendChild(t);r.parentNode.insertBefore(b,r)}}
- await zipSet(en,new TextEncoder().encode(new XMLSerializer().serializeToString(doc)));
- return zipBuild(list)}
-/* Word -> PDF: render the filled form, photograph each page, wrap the pictures in a PDF.
- * The three libraries ship inside this file (Buzz pages can't load scripts from the web). */
-async function docxToPdf(blob){const L=loadVendor();const host=document.createElement("div");
- host.style.cssText="position:fixed;left:-20000px;top:0;background:#fff;color:#000";document.body.appendChild(host);
- try{await L.docx.renderAsync(blob,host,host,{className:"docx",inWrapper:false,breakPages:true,ignoreLastRenderedPageBreak:true,experimental:true,useBase64URL:true});
-  if(document.fonts)await document.fonts.ready;
-  await Promise.all([...host.querySelectorAll("img")].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
-  const out=[];for(const pg of host.querySelectorAll("section.docx")){const c=await L.html2canvas(pg,{scale:2.5,backgroundColor:"#ffffff",logging:false,useCORS:true});
-   out.push({w:pg.offsetWidth,h:pg.offsetHeight,pw:c.width,ph:c.height,jpg:new Uint8Array(await (await new Promise(r=>c.toBlob(r,"image/jpeg",.92))).arrayBuffer())})}
-  if(!out.length)throw new Error("แปลงฟอร์มเป็น PDF ไม่ได้");return makePdf(out)}finally{host.remove()}}
-function makePdf(pages){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=x=>{const u=typeof x=="string"?enc.encode(x):x;parts.push(u);len+=u.length};
- push("%PDF-1.4\n");offs[1]=len;push("1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n");
- offs[2]=len;push(`2 0 obj<</Type/Pages/Kids[${pages.map((_,k)=>`${3+3*k} 0 R`).join(" ")}]/Count ${pages.length}>>endobj\n`);
- pages.forEach((p,k)=>{const a=3+3*k,W=(p.w*.75).toFixed(2),H=(p.h*.75).toFixed(2),cs=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
-  offs[a]=len;push(`${a} 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</Im0 ${a+2} 0 R>>>>/Contents ${a+1} 0 R>>endobj\n`);
-  offs[a+1]=len;push(`${a+1} 0 obj<</Length ${cs.length}>>stream\n${cs}\nendstream\nendobj\n`);
-  offs[a+2]=len;push(`${a+2} 0 obj<</Type/XObject/Subtype/Image/Width ${p.pw}/Height ${p.ph}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.jpg.length}>>stream\n`);push(p.jpg);push("\nendstream\nendobj\n")});
- const n=3+3*pages.length,xo=len;let x=`xref\n0 ${n}\n0000000000 65535 f \n`;for(let i=1;i<n;i++)x+=String(offs[i]).padStart(10,"0")+" 00000 n \n";
- push(x+`trailer<</Size ${n}/Root 1 0 R>>\nstartxref\n${xo}\n%%EOF\n`);return new Blob(parts,{type:"application/pdf"})}
-const dShort=r=>{const [y,m,d]=r.d.split("-").map(Number);return `${d} ${MS[m-1]} ${String(y+543).slice(2)}`};
-function renderRcpt(){const p=P[rPid];if(!p)return;const c=crew[rPid]||{},mk=master(),t=mk&&blobs.tpl[mk],key=dk(rPid);
- $("rT").textContent="ใบแทนใบเสร็จรับเงิน · "+p.name;
- $("rFile").innerHTML=blobs.tpl.master?`ฟอร์มต้นแบบ (ใช้กับทุกคน): <b>${esc(blobs.tpl.master.name)}</b>`:`<span class="em">ยังไม่มีฟอร์มต้นแบบ · กด เพิ่มฟอร์ม แล้วเลือกไฟล์ Word (.docx) ที่ใช้กับฟรีแลนซ์ทุกคน</span>`;
- $("rUpL").textContent=blobs.tpl.master?"เปลี่ยนฟอร์ม":"เพิ่มฟอร์ม";
- const miss=[[!c.th,"ชื่อ-นามสกุล"],[!c.ti,"คำนำหน้า"],[!c.idno,"เลขบัตรประชาชน"],[!c.addr,"ที่อยู่"],[!blobs.idc[key],"รูปบัตรประชาชน"]].filter(x=>x[0]).map(x=>x[1]);
- $("rWarn").innerHTML=miss.length?`ข้อมูลของ ${esc(p.name)} ยังไม่ครบ: ${miss.join(" · ")} <button class="mini" data-dedit="${esc(rPid)}">กรอกข้อมูล</button>`:"";$("rWarn").hidden=!miss.length;
- const from=TODAY.slice(0,8)+"01",mine=$("rMine").checked;
- const list=rows.filter(r=>r.d>=from&&!r.x&&(!mine||people(r).includes(rPid))).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
- $("rList").innerHTML=list.length?list.map(r=>{const inn=people(r).includes(rPid);
-  return `<div class="ritem ${r.p}"><span class="dt">${dShort(r)}</span><span><span class="pg ${r.p}">${r.p=="per"?"PER":r.p=="yin"?"ยินดี":"อื่น ๆ"}</span>${esc(r.t)}${r.j?`<span class="jcb">${esc(r.j)}</span>`:""}${inn?'<span class="in">อยู่ในทีม</span>':""}</span><span class="rbs"><button class="mini" data-rword="${esc(r.id)}" ${t?"":"disabled"} title="ไฟล์ Word ที่เติมข้อมูลแล้ว">Word</button><button class="rbtn" data-rprint="${esc(r.id)}" ${t?"":"disabled"} title="${t?"สร้างไฟล์ PDF พร้อมพิมพ์":"เพิ่มฟอร์มต้นแบบก่อน"}">${PRN}Print</button></span><span class="b2">${esc(b2Text(p,r))} · ${b3Text(p)}${r.j?" · Job Code: "+esc(r.j):""}</span></div>`}).join("")
-  :`<div class="empty">${mine?"ยังไม่มีเทปตั้งแต่เดือนนี้ที่ "+esc(p.name)+" อยู่ในทีม · เอาติ๊กด้านบนออกเพื่อดูทุกเทป":"ยังไม่มีเทปตั้งแต่เดือนนี้"}</div>`;
- $("rWht").innerHTML=WHTQ.map(([q,l])=>{const f=blobs.wht[key+"-"+q];
-  return `<div class="wrow"><b>${l}</b><span class="em">${f?esc(f.name)+" · "+kb(f.size||0):"ยังไม่มีไฟล์"}</span><label class="mini up">${f?"เปลี่ยนไฟล์":"เพิ่มไฟล์"}<input type="file" data-wup="${q}" accept=".pdf,.docx,.jpg,.jpeg,.png,application/pdf,image/*" hidden></label><button class="rbtn" data-wprint="${q}" ${f?"":"disabled"}>${PRN}Print</button></div>`}).join("")}
-function openRcpt(id){if(!(own&&ownS)){toast("ใบเสร็จเปิดได้เฉพาะผู้ดูแลตาราง");return}rPid=id;
- $("rMine").checked=rows.some(r=>r.d>=TODAY.slice(0,8)+"01"&&!r.x&&people(r).includes(id));renderRcpt();$("rdlg").classList.add("on")}
-async function uploadMaster(file){if(!file)return;if(!/\.docx$/i.test(file.name)){toast("ใช้ได้เฉพาะไฟล์ Word .docx");return}
- const u=new Uint8Array(await file.arrayBuffer());if(u[0]!=0x50||u[1]!=0x4b){toast("ไฟล์นี้ไม่ใช่ .docx");return}
- try{await putBlob("tpl","master",u,{name:file.name,size:file.size},(i,n)=>$("rUpL").textContent=`กำลังอัปโหลด ${i}/${n}…`);toast("บันทึกฟอร์มต้นแบบแล้ว · ใช้กับทุกคน")}
- catch(e){toast("อัปโหลดไม่สำเร็จ · "+((e&&e.message)||"ลองใหม่"))}renderRcpt()}
-async function uploadWht(q,file){if(!file)return;const key=dk(rPid)+"-"+q;
- if(file.size>15*1048576){toast("ไฟล์ใหญ่เกิน 15 MB");return}
- try{await putBlob("wht",key,new Uint8Array(await file.arrayBuffer()),{name:file.name,size:file.size});toast("บันทึกไฟล์ "+file.name+" แล้ว")}
- catch(e){toast("อัปโหลดไม่สำเร็จ · "+((e&&e.message)||"ลองใหม่"))}renderRcpt()}
-const safeName=s=>s.replace(/[\\/:*?"<>|]+/g," ").replace(/\s+/g," ").slice(0,120).trim();
-/** Hands a file to the browser's own download. */
-async function saveFile(filename,data){const blob=data instanceof Blob?data:new Blob([data]),url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download=filename;a.style.display="none";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
-const failMsg=e=>"ไม่สำเร็จ · "+((e&&e.message)||"ลองใหม่");
-async function buildReceipt(r,forPdf){const p=P[rPid],c=crew[rPid]||{},key=dk(rPid);let img=null;
- if(blobs.idc[key]){const m=blobs.idc[key];img={u8:fromB64(await getBlob("idc",key)),w:m.w||856,h:m.h||540}}
- return fillReceipt(await getBlob("tpl",master()),{name:`${c.ti||""}${c.th||""}`,id:fmtId(c.idno),addr:c.addr||"",b2:b2Text(p,r),b3:b3Text(p),job:r.j||"",img,boxes:forPdf})}
-async function printRcpt(btn,rid,word){const p=P[rPid],r=rows.find(x=>x.id==rid);if(!p||!r)return;const old=btn.innerHTML;btn.disabled=true;btn.textContent=word?"…":"กำลังสร้าง PDF…";
- try{const fn=safeName(`ใบแทนใบเสร็จ ${p.name} ${dShort(r)} ${r.t}`);
-  if(word)await saveFile(fn+".docx",await buildReceipt(r,false));
-  else await saveFile(fn+".pdf",await docxToPdf(await buildReceipt(r,true)));
-  toast(word?"บันทึกไฟล์ Word แล้ว":"บันทึก PDF แล้ว · เปิดไฟล์แล้วสั่งพิมพ์ได้เลย")}
- catch(e){console.error("CAMQ receipt",e);toast(failMsg(e))}btn.disabled=false;btn.innerHTML=old}
-async function printWht(btn,q){const p=P[rPid],key=dk(rPid)+"-"+q,m=blobs.wht[key];if(!p||!m)return;const old=btn.innerHTML;btn.disabled=true;btn.textContent="…";
- try{const ext=(m.name.match(/\.[a-z0-9]+$/i)||[".pdf"])[0].toLowerCase(),l=WHTQ.find(x=>x[0]==q)[1];
-  await saveFile(safeName(`หนังสือรับรองหัก ณ ที่จ่าย ${p.name} ${l}`)+ext,new Blob([fromB64(await getBlob("wht",key))]));toast("บันทึกไฟล์แล้ว · เปิดไฟล์แล้วสั่งพิมพ์ได้เลย")}
- catch(e){toast(failMsg(e))}btn.disabled=false;btn.innerHTML=old}
-$("rClose").onclick=()=>$("rdlg").classList.remove("on");
-$("rdlg").addEventListener("click",e=>{if(e.target==$("rdlg"))$("rdlg").classList.remove("on");
- let b=e.target.closest("[data-rprint]");if(b){printRcpt(b,b.dataset.rprint,false);return}
- b=e.target.closest("[data-rword]");if(b){printRcpt(b,b.dataset.rword,true);return}
- b=e.target.closest("[data-wprint]");if(b)printWht(b,b.dataset.wprint)});
-$("rdlg").addEventListener("change",e=>{const w=e.target.closest("[data-wup]");if(w){const f=w.files[0];w.value="";uploadWht(w.dataset.wup,f)}});
-$("rMine").addEventListener("change",renderRcpt);
-$("rUp").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";uploadMaster(f)});
-/* person dialog: contact, bank, ID card */
-let pImg=null;
-function openPerson(id){if(!(own&&ownS)){toast("ดูได้อย่างเดียว · แก้ไขได้เฉพาะผู้ดูแลตาราง");return}if(!guard())return;
- const isNew=id=="new",p=isNew?{id:"new",name:"",role:rfilt!="all"?rfilt:"cam"}:P[id],c=isNew?{}:crew[id]||{};if(!p)return;dirEdit=id;pImg=null;
- $("pT").textContent=isNew?"เพิ่มฟรีแลนซ์":"ข้อมูล "+p.name;$("dSave").dataset.id=id;
- $("dN").value=p.name||"";$("dR").innerHTML=RORD.map(r=>`<option value="${r}" ${r==p.role?"selected":""}>${ROLES[r]}</option>`).join("");
- $("dTi").value=c.ti||"";$("dTh").value=c.th||"";$("dEn").value=c.en||"";$("dP").value=c.phone||"";$("dB").value=c.bank||"";$("dA").value=c.acct||"";$("dId").value=c.idno||"";$("dAd").value=c.addr||"";
- const key=dk(id),m=!isNew&&blobs.idc[key];$("dImgP").innerHTML=m?'<span class="em">กำลังโหลดรูป…</span>':'<span class="em">ยังไม่มีรูปบัตร</span>';$("dImgL").textContent=m?"เปลี่ยนรูปบัตร":"เพิ่มรูปบัตรประชาชน";
- if(m)getBlob("idc",key).then(b=>{if(dirEdit==id)$("dImgP").innerHTML=`<img alt="รูปบัตรประชาชน" src="data:image/jpeg;base64,${b}">`}).catch(()=>{$("dImgP").innerHTML='<span class="em">โหลดรูปไม่ได้</span>'});
- $("pdlg").classList.add("on");$("dN").focus()}
-function closePerson(){$("pdlg").classList.remove("on");dirEdit=null;pImg=null;renderDir()}
-$("dImg").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
- try{pImg=await shrinkImg(f);$("dImgP").innerHTML=`<img alt="รูปบัตรประชาชน" src="${URL.createObjectURL(new Blob([pImg.u8],{type:"image/jpeg"}))}">`;$("dImgL").textContent="เปลี่ยนรูปบัตร"}catch(err){toast(err.message)}});
-$("pCancel").onclick=closePerson;$("pdlg").addEventListener("click",e=>{if(e.target==$("pdlg"))closePerson()});
-$("pfrm").addEventListener("submit",async e=>{e.preventDefault();const id=$("dSave").dataset.id,name=$("dN").value.trim();if(!name){$("dN").focus();return}
- const role=$("dR").value,c={ti:$("dTi").value,th:$("dTh").value.trim(),en:$("dEn").value.trim(),phone:$("dP").value.trim(),bank:$("dB").value.trim(),acct:$("dA").value.trim(),idno:fmtId($("dId").value),addr:$("dAd").value.replace(/\s+/g," ").trim()};
- const isNew=id=="new",pid=isNew?"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5):id,ord=isNew?Date.now()/1e9+100:P[pid].ord,img=pImg;
- $("dSave").disabled=true;
- const ok=await putPerson(pid,{name,role,ord},c);
- if(ok&&img){try{$("dSave").textContent="กำลังบันทึกรูป…";await putBlob("idc",dk(pid),img.u8,{name:"idcard.jpg",size:img.u8.length,w:img.w,h:img.h})}catch(err){toast("บันทึกรูปบัตรไม่สำเร็จ · "+((err&&err.message)||"ลองใหม่"))}}
- $("dSave").disabled=false;$("dSave").textContent="บันทึก";
- if(ok){closePerson();toast((isNew?"เพิ่ม ":"บันทึกข้อมูล ")+name+" แล้ว");if($("rdlg").classList.contains("on"))renderRcpt()}});
-
-/* ---------- import and backup ---------- */
-const ALL_COLS=MAIN_COLS.concat(SECRET_COLS);
-/** Accepts {col:{id:data}}, {col:[{id,data}|{id,...}]} or the same under "collections". */
-function readExport(o){const src=o&&o.collections&&typeof o.collections=="object"?o.collections:o,out={};
- for(const col of ALL_COLS){const v=src&&src[col];if(!v)continue;const m=out[col]={};
-  const put=(id,d)=>{if(id==null||!d||typeof d!="object")return;const {id:_x,...data}=d;m[String(id)]=data};
-  if(Array.isArray(v))v.forEach(x=>x&&put(x.id??x.key,x.data&&typeof x.data=="object"&&!Array.isArray(x.data)?x.data:x));
-  else for(const id in v)put(id,v[id]&&v[id].data&&typeof v[id].data=="object"&&Object.keys(v[id]).every(k=>["data","version","updatedAt","id"].includes(k))?v[id].data:v[id])}
- return out}
-async function importFiles(files){if(!(own&&ownS)){toast("นำเข้าได้เฉพาะผู้ดูแลตาราง");return}
- const merged={};
- for(const f of files){let o;try{o=JSON.parse(await f.text())}catch(e){toast("อ่านไฟล์ "+f.name+" ไม่ได้ (ต้องเป็น .json)");return}
-  const x=readExport(o);for(const col in x)Object.assign(merged[col]??={},x[col])}
- // parts before the records that point at them, so a file is never half there
- // past shoots go into one archive record per year (Buzz holds at most 256 unconfirmed sends per device)
- const sh=merged.shoots??={};for(const a of Object.values(merged.archive||{}))if(a&&a.rows)for(const id in a.rows)if(!(id in sh))sh[id]=a.rows[id];
- const ar=merged.archive={},live=new Set(main.docs("shoots").map(x=>x.id));
- for(const id of Object.keys(sh)){const d=sh[id];if(d.del||!/^\d{4}-/.test(d.d||"")||d.d>=CUT)continue;(ar["y"+d.d.slice(0,4)]??={rows:{}}).rows[id]=d;if(!live.has(id))delete sh[id]}
- const order=["tplpart","idcpart","whtpart","tpl","idc","wht","people","crew","archive","shoots"],jobs=[];
- for(const col of order)for(const id in merged[col]||{})jobs.push([col,id,merged[col][id]]);
- if(!jobs.length){toast("ไม่พบข้อมูลในไฟล์");return}
- importing=true;let done=0,fail=0,skip=0;
- for(const [col,id,data] of jobs){const st=storeOf(col);
-  status(`กำลังนำเข้า ${++done}/${jobs.length}…`);
-  try{if(col=="shoots"&&data.del)await st.remove(col,id);
-   else{const r=await st.change(col,id,h=>h&&JSON.stringify(h)===JSON.stringify(data)?h:data);if(r&&r.data===undefined)skip++}}
-  catch(e){fail++;console.error("CAMQ import",col,id,e)}}
- importing=false;sync();toast(fail?`นำเข้า ${jobs.length-fail} รายการ · ไม่สำเร็จ ${fail} รายการ ลองนำเข้าไฟล์เดิมอีกครั้งได้`:`นำเข้าครบ ${jobs.length} รายการแล้ว`)}
-$("impF").addEventListener("change",e=>{const f=[...e.target.files];e.target.value="";if(f.length)importFiles(f)});
-$("expBtn").addEventListener("click",()=>{const o={exportedAt:new Date().toISOString(),collections:{}};
- for(const col of ALL_COLS){const st=storeOf(col);if(st===sec&&!seeS)continue;o.collections[col]=byId(st,col)}
- saveFile(`cameraman-queue-backup-${TODAY}.json`,new Blob([JSON.stringify(o)],{type:"application/json"}));toast("บันทึกไฟล์สำรองแล้ว · เก็บไว้ในที่ปลอดภัย มีข้อมูลบัญชีและบัตรประชาชน")});
-
-mergeP();merge();render();sync();
-main.start();if(split)sec.start();
-return()=>{dead=true;dropFonts();clearTimeout(toastT);main.dispose();if(split)sec.dispose();SR.innerHTML=""};
+  main.start(); if (split) sec.start(); publishAll();
+  return () => { dead = true; dropFonts(); main.dispose(); if (split) sec.dispose(); SR.innerHTML = ""; };
 }
 
 const ICON = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#8b41f2"/><path d="M12 4.5l2 4.9 5.3.4-4 3.4 1.3 5.2-4.6-2.8-4.6 2.8 1.3-5.2-4-3.4 5.3-.4z" fill="#41FFA7"/></svg>');

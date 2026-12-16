@@ -34,10 +34,10 @@
 **ย้ายข้อมูลจาก artifact เดิม** (Tun ทำครั้งเดียว)
 
 1. เปิดปลั๊กอิน ไปที่แท็บ **ข้อมูล Freelance**
-2. กด **นำเข้าข้อมูล** แล้วเลือกไฟล์ `cameraman-queue-import.json` ที่ได้รับ
+2. กด **นำเข้าข้อมูล (JSON)** แล้วเลือกไฟล์ `cameraman-queue-import.json` ที่ได้รับ
 3. รอจนขึ้นว่านำเข้าครบ ไฟล์นี้มีข้อมูลบัญชีและบัตรประชาชน ลบทิ้งหลังนำเข้า
 
-ปุ่ม **ส่งออกข้อมูล (สำรอง)** ในแท็บเดียวกันดาวน์โหลดข้อมูลทั้งหมดเป็นไฟล์ JSON
+ปุ่ม **ส่งออกฐานข้อมูล (JSON)** ในแท็บเดียวกันดาวน์โหลดข้อมูลทั้งหมดเป็นไฟล์ JSON
 
 ## English
 
@@ -71,10 +71,10 @@ Someone who isn't in the channels sees only a "no access" screen, even with the 
 **Moving data from the old artifact** (Tun, once)
 
 1. Open the plugin and go to the **ข้อมูล Freelance** tab.
-2. Press **นำเข้าข้อมูล** (Import) and choose the `cameraman-queue-import.json` file you were given.
+2. Press **นำเข้าข้อมูล (JSON)** (Import) and choose the `cameraman-queue-import.json` file you were given.
 3. Wait for the "imported" message. The file holds bank and ID data: delete it afterwards.
 
-**ส่งออกข้อมูล (สำรอง)** (Export backup) on the same tab downloads everything as JSON.
+**ส่งออกฐานข้อมูล (JSON)** (Export backup) on the same tab downloads everything as JSON.
 
 ## เพิ่มคนหรือเอเจนต์ใหม่ · Onboarding
 
@@ -111,7 +111,7 @@ Press **Update** on Cameraman Queue in Settings → Plugins. For agents, run the
 
 ## Development
 
-Edit `src/`, then `node build.mjs` to make `plugin.js`. Open `test/harness.html?role=owner|guest|none` from a local web server to try it against an in-memory relay. `tools/make-import.mjs` builds an import file from the artifact's export; never commit its output.
+The page is the original artifact, run as it is: `vendor/artifact.html` holds its markup, styles and code (without the shoot history, which lives in the channel). To take a newer version of the artifact, save its HTML there, empty the `seed` block, and run `node build.mjs`. `src/app.js` only connects it to Buzz: the artifact's database calls go to the channels through `src/store.js`. Open `test/harness.html?role=owner|guest|none` from a local web server to try it against an in-memory relay. `tools/make-import.mjs` builds an import file from the artifact's export; never commit its output.
 
 ## Licences
 
