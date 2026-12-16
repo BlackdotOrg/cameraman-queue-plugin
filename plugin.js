@@ -17,6 +17,7 @@ const PRIVATE_CHANNEL_ID = "3c76de01-e1d3-4781-8290-08c563e45968"; // #Cameraman
 const EDITORS = [
   "d7a1cd0b88befd6acdcce5622437fe6ec5ebdef8f50d72e598279691a4030572", // TUNTUN (Tun)
   "fdc026904845c1319f3d963bdb15c8fd4456f01887688e4dd6798d257554bb73", // Jumu, Tun's agent
+  "f3ea138042d8ef5f11824f981993b4e7370943fbfcba471bdf09adfad679e142", // cameraman-queue-setup (loaded the history, 2026-12-16)
 ];
 
 const KIND = 45010;
