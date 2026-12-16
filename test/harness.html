@@ -4,11 +4,12 @@ import { mockRelay, fakeReact } from "./mock-relay.js";
 import * as plugin from "../plugin.js";
 const p = new URLSearchParams(location.search), role = p.get("role") || "owner";
 const TUN = "d7a1cd0b88befd6acdcce5622437fe6ec5ebdef8f50d72e598279691a4030572", PRAE = "f8ffea0f51201dffc29c749903416b37afe3119d55f9666133aa2b319cf2d375";
+const IAN = "57f3d82600303492000000000000000000000000000000000000000000000000";
 const shared = window.opener?.__events || JSON.parse(sessionStorage.getItem("events") || "[]");
-const relay = mockRelay({ me: role === "owner" ? TUN : PRAE, events: shared, channels: [
-  { id: plugin.CHANNEL_ID, name: "Cameraman Queue", role: role === "none" ? null : role === "owner" ? "owner" : "guest" },
-  { id: plugin.PRIVATE_CHANNEL_ID, name: "Cameraman Queue · Private", role: role === "owner" ? "owner" : null } ] });
-window.__relay = relay;
+const relay = mockRelay({ me: role === "owner" ? TUN : role === "admin" ? IAN : PRAE, events: shared, channels: [
+  { id: plugin.CHANNEL_ID, name: "Cameraman Queue", role: role === "none" ? null : role === "owner" || role === "admin" ? "owner" : "guest" },
+  { id: plugin.PRIVATE_CHANNEL_ID, name: "Cameraman Queue · Private", role: role === "owner" || role === "admin" ? "owner" : null } ] });
+window.__relay = relay; window.__plugin = plugin;
 const React = fakeReact(); let page;
 plugin.apply({ react: React, relay, pages: { register: x => { page = x; } } });
 window.__pageTitle = page.title;

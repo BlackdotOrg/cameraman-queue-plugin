@@ -56,7 +56,7 @@ function createStore(relay, listener, cfg) {
   const CHANNEL_ID = cfg.channelId, COLLECTIONS = cfg.collections, TYPES = COLLECTIONS.map(c => TYPE_PREFIX + c);
   const EDITORS = (cfg.editors || []).map(x => String(x).toLowerCase());
   const life = new AbortController();
-  const state = { phase: "connecting", channel: null, canWrite: false, loaded: false, mode: "", error: "" };
+  const state = { phase: "connecting", channel: null, canWrite: false, loaded: false, mode: "", error: "", me: "", editor: !(cfg.editors || []).length };
   let session = null, scope = null, bound = null; // bound = live subscription for one session + channel
   let heads = new Map();      // artifact id -> parsed head, as the relay last reported
   const mine = new Map();     // artifact id -> { head, before }: accepted here, not yet reported back
@@ -71,7 +71,8 @@ function createStore(relay, listener, cfg) {
     let head = null;
     const type = tagOf(event, "type"), d = tagOf(event, "d"), h = tagOf(event, "h");
     // Only records signed by an editor count, when an editor list is set: a second lock behind the relay's own.
-    if (EDITORS.length && !EDITORS.includes(String(event.pubkey || "").toLowerCase())) { parsed.set(event, null); return null; }
+    // Others' records are kept as "foreign" heads: never shown, only named in `prev` so an editor can write over them.
+    const foreign = EDITORS.length > 0 && !EDITORS.includes(String(event.pubkey || "").toLowerCase());
     if (event.kind === KIND && d && h && TYPES.includes(type)) {
       const col = type.slice(TYPE_PREFIX.length);
       if (tagOf(event, "op") === "delete") head = { d, h, col, rev: event.id, deleted: true };
@@ -81,6 +82,7 @@ function createStore(relay, listener, cfg) {
         if (c && c.v === 1 && typeof c.id === "string" && isObj(c.data) && artifactId(h, type, c.id) === d)
           head = { d, h, col, id: c.id, data: c.data, rev: event.id, deleted: false };
       } catch (e) { /* not ours */ }
+      if (foreign) head = head ? { ...head, data: null, foreign: true } : { d, h, col, rev: event.id, deleted: false, foreign: true };
     }
     parsed.set(event, head); return head;
   }
@@ -149,6 +151,18 @@ function createStore(relay, listener, cfg) {
     take();
   }
 
+  /** Which identity this viewer signs with. The plugin API names no viewer key, so it is read from
+   * the session if offered, or else from one throwaway signature (signed, never published). */
+  let asking = null;
+  function whoAmI(s) {
+    if (asking || state.me) return;
+    const offered = [s.viewer, s.pubkey, s.viewerPubkey, s.identity && s.identity.pubkey].find(x => typeof x === "string" && /^[0-9a-f]{64}$/i.test(x));
+    asking = (offered ? Promise.resolve(offered) : Promise.resolve(s.configArtifactWriter.sign({ kind: KIND, content: JSON.stringify({ v: 1, id: "whoami", data: {} }), tags: [["ar", "1"], ["d", artifactId(CHANNEL_ID, TYPES[0], "whoami")], ["h", CHANNEL_ID], ["type", TYPES[0]], ["op", "create"], ["title", "whoami"]], created_at: Math.floor(Date.now() / 1000) }, AbortSignal.timeout(WRITE_TIMEOUT_MS))).then(e => e && e.pubkey))
+      .then(pk => { if (disposed || session !== s || !pk) return; state.me = String(pk).toLowerCase(); state.editor = EDITORS.includes(state.me); emit(); })
+      .catch(() => { // no way to tell: let the relay decide, readers still ignore non-editors' records
+        if (!disposed && session === s && !state.editor) { state.editor = true; emit(); } }).finally(() => { asking = null; });
+  }
+
   function pickChannel() {
     if (!session || disposed) return;
     const q = session.channels;
@@ -158,6 +172,7 @@ function createStore(relay, listener, cfg) {
       state.channel = c;
       const vm = c.viewerMembership || {}, role = String(vm.role || c.viewerRole || c.role || "").toLowerCase();
       state.canWrite = !!session.configArtifactWriter && !c.readOnly && !!vm.joined && role !== "guest" && role !== "writer";
+      if (state.canWrite && !state.editor) whoAmI(session);
       if (!bound || bound.session !== session || bound.channelId !== c.id) bind(); else emit();
       return;
     }
@@ -211,16 +226,17 @@ function createStore(relay, listener, cfg) {
   async function write(col, id, change) {
     if (!COLLECTIONS.includes(col)) throw new Error("Unknown collection " + col);
     if (!session || !state.channel || !session.configArtifactWriter) throw new BoardError("offline", "not connected");
-    if (!state.canWrite) throw new BoardError("denied", "read only");
+    if (!state.canWrite || !state.editor) throw new BoardError("denied", "read only");
     const s = session, channelId = state.channel.id, type = TYPE_PREFIX + col, d = artifactId(channelId, type, id);
     const still = () => { if (disposed || session !== s || !state.channel || state.channel.id !== channelId) throw new BoardError("offline", "connection changed"); };
     let head = headOf(d);
     for (let attempt = 1; ; attempt++) {
-      const live = head && !head.deleted ? head : null;
+      const live = head && !head.deleted && !head.foreign ? head : null;
       const data = change(live ? live.data : null, !!(head && head.deleted));
       if (live && data === live.data) return live;
       if (data === undefined && !live) return null;
-      const op = data === undefined ? "delete" : live ? "update" : head ? "restore" : "create";
+      if (data === undefined && head && head.foreign) return null; // nothing of ours to delete
+      const op = data === undefined ? "delete" : live || (head && !head.deleted) ? "update" : head ? "restore" : "create";
       const content = op === "delete" ? "" : JSON.stringify({ v: 1, id, data });
       if (utf8.encode(content).length > MAX_CONTENT_BYTES) throw new BoardError("too_large", "record is over 256 KB");
       const tags = [["ar", "1"], ["d", d], ["h", channelId], ["type", type], ["op", op]];
@@ -255,7 +271,7 @@ function createStore(relay, listener, cfg) {
     state, start: onRelay,
     docs(col) {
       const out = [];
-      for (const [d, x] of heads) if (x.col === col && !mine.has(d)) out.push(x);
+      for (const [d, x] of heads) if (x.col === col && !x.foreign && !mine.has(d)) out.push(x);
       for (const own of mine.values()) if (own.head.col === col && !own.head.deleted) out.push(own.head);
       return out.map(x => ({ ...clone(x.data), id: x.id }));
     },
@@ -295,7 +311,7 @@ function createStore(relay, listener, cfg) {
     change: (col, id, fn) => write(col, id, fn),
     remove: (col, id) => write(col, id, () => undefined),
     async upload(file) {
-      if (!session || !state.canWrite || !session.attachments) throw new BoardError("denied", "uploads are not available");
+      if (!session || !state.canWrite || !state.editor || !session.attachments) throw new BoardError("denied", "uploads are not available");
       const r = await session.attachments.upload(file, state.channel.id, guard(AbortSignal.timeout(120000)));
       if (!r || typeof r.url !== "string") throw new Error("upload gave no address"); return r.url;
     },

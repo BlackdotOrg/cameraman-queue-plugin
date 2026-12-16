@@ -16,7 +16,7 @@ import { join } from "node:path";
 import { createStore, CHANNEL_ID, KIND, TYPE_PREFIX, EDITORS } from "./camq.mjs";
 
 const BUZZ = process.env.CAMQ_BUZZ_SRC || "/opt/ghost-protocol/adapters/buzz/src";
-const COLS = ["shoots", "people"];
+const COLS = ["shoots", "people", "archive"], WRITE_COLS = ["shoots", "people"];
 const HELP = `Freelance Cameraman Queue. Every command prints JSON.
 
 READ
@@ -76,6 +76,7 @@ async function connect() {
   const { finalizeEvent, verifyEvent } = createRequire(join(BUZZ, "client.mjs"))("nostr-tools/pure");
   const client = await new RelayClient({ url: relaySocketUrl(o.buzz_relay_url), secret, authTag: parseAuthTag(process.env, publicKeyOf(secret)), timeoutMs: 120000 }).open();
   client.genuine = e => verifyEvent(e);
+  client.pubkey = publicKeyOf(secret);
   client.sign = t => { allowed(t); return finalizeEvent(t, secret); };
   return client;
 }
@@ -83,7 +84,7 @@ const tagged = (t, n) => t.tags.filter(x => x[0] === n).map(x => x[1]);
 /** The one gate every write passes. */
 function allowed(t) {
   const h = tagged(t, "h"), type = tagged(t, "type");
-  if (t.kind !== KIND || h.length !== 1 || h[0] !== CHANNEL_ID || type.length !== 1 || !type[0].startsWith(TYPE_PREFIX) || !COLS.includes(type[0].slice(TYPE_PREFIX.length))) throw new Error("refused: not a queue record for #Cameraman Queue");
+  if (t.kind !== KIND || h.length !== 1 || h[0] !== CHANNEL_ID || type.length !== 1 || !type[0].startsWith(TYPE_PREFIX) || !WRITE_COLS.includes(type[0].slice(TYPE_PREFIX.length))) throw new Error("refused: not a queue record for #Cameraman Queue");
 }
 const wrote = [];
 function relayFor(client) {
@@ -95,7 +96,7 @@ function relayFor(client) {
     return all.slice(offset, offset + limit);
   };
   const session = {
-    artifactSync: false, artifacts: {}, snapshotRead: read,
+    artifactSync: false, artifacts: {}, snapshotRead: read, viewer: client.pubkey,
     channels: { list: () => ({ status: "ready", channels: [channel] }), subscribeList: () => () => {}, ensureList() {} },
     configArtifactWriter: {
       sign: async t => client.sign(t),
@@ -126,7 +127,8 @@ const norm = o => {
   const sl = o.cam || o.ast ? { cam: [...(o.cam || [])], ast: [...(o.ast || [])] } : (() => { const cam = [], ast = []; (o.c || []).forEach(n => (DEFCAM.includes(n) ? cam : ast).push(n)); return { cam, ast }; })();
   const x = !!o.x; return { id: o.id, d: o.d || "", e: o.e || "", p: ["per", "yin", "etc"].includes(o.p) ? o.p : "etc", t: o.t || "", j: o.j || "", cam: sl.cam, ast: sl.ast, r: o.r ?? o.n ?? "", x, ok: !x && (o.ok ?? ((o.d || "") < CUT)) };
 };
-const shoots = () => store.docs("shoots").filter(o => !o.del).map(norm).filter(r => isDay(r.d)).sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
+const archived = () => { const o = {}; for (const a of store.docs("archive")) if (a.rows && typeof a.rows === "object") for (const id in a.rows) o[id] = { ...a.rows[id], id }; return o; };
+const shoots = () => Object.values({ ...archived(), ...Object.fromEntries(store.docs("shoots").map(o => [o.id, o])) }).filter(o => !o.del).map(norm).filter(r => isDay(r.d)).sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0);
 const shoot = id => { const r = shoots().find(x => x.id === need(id, "shoot id")); if (!r) throw new Fail("gone", "no shoot with id " + id); return r; };
 const show = r => ({ ...r, status: r.x ? "Canceled" : r.ok ? "Confirmed" : "Open", pax: [...r.cam, ...r.ast].filter(Boolean).length });
 const range = L => L.filter(r => (!opt.from || r.d >= day(opt.from, "--from")) && (!opt.to || r.d <= day(opt.to, "--to")));
@@ -163,7 +165,7 @@ const COMMANDS = {
   async confirm() { const r = shoot(A[0]); await put({ ...base(r), ok: true, x: false }, "confirmed"); },
   async cancel() { const r = shoot(A[0]); await put({ ...base(r), ok: false, x: true }, "canceled"); },
   async reopen() { const r = shoot(A[0]); await put({ ...base(r), ok: false, x: false }, "reopened"); },
-  async delete() { const r = shoot(A[0]); await store.remove("shoots", r.id); print({ saved: "deleted", id: r.id, dryRun: !!opt["dry-run"], wrote }); },
+  async delete() { const r = shoot(A[0]); if (archived()[r.id]) await store.change("shoots", r.id, () => ({ del: true })); else await store.remove("shoots", r.id); print({ saved: "deleted", id: r.id, dryRun: !!opt["dry-run"], wrote }); },
 };
 try {
   if (!Object.hasOwn(COMMANDS, cmd)) throw new Use("unknown command " + cmd + "; see: help");

@@ -6,7 +6,7 @@
  * Files (receipt form, ID card photos, WHT files) are kept as base64 split over several records,
  * so they live in the channel under the channel's access rules, like everything else. */
 
-const MAIN_COLS = ["shoots", "people"];
+const MAIN_COLS = ["shoots", "people", "archive"]; // archive: past shoots packed one record per year, so a full import is ~60 sends, not ~470
 const SECRET_COLS = ["crew", "tpl", "tplpart", "idc", "idcpart", "wht", "whtpart"];
 const PART_CHARS = 180000; // base64 characters per record, well under the relay's 256 KB per record
 
@@ -138,7 +138,7 @@ const pool=role=>Object.values(P).filter(p=>p.role==role&&!p.del).sort((a,b)=>a.
 const toSlots=c=>{const cam=[],ast=[];(c||[]).forEach(n=>(DEFCAM.includes(n)?cam:ast).push(n));return{cam,ast}};
 const norm=(id,o)=>{const sl=o.cam||o.ast?{cam:[...(o.cam||[])],ast:[...(o.ast||[])]}:toSlots(o.c);const x=!!o.x;
  return{id,d:o.d||"",e:o.e||"",p:NEED[o.p]?o.p:"etc",t:o.t||"",j:o.j||"",cam:sl.cam,ast:sl.ast,r:o.r??o.n??"",x,ok:!x&&(o.ok??((o.d||"")<CUT))}};
-let over={},rows=[],ready=false,year=null,view=pref.get("view")=="f"?"f":"q",filt="all",rfilt="all",q="",editId=null,undo=null,dirEdit=null,own=false,ownS=false,seeS=false,blobs={tpl:{},idc:{},wht:{}},bcache={},rPid=null;
+let archived={},over={},rows=[],ready=false,year=null,view=pref.get("view")=="f"?"f":"q",filt="all",rfilt="all",q="",editId=null,undo=null,dirEdit=null,own=false,ownS=false,seeS=false,blobs={tpl:{},idc:{},wht:{}},bcache={},rPid=null;
 const merge=()=>{const all={};for(const id in over){const o=over[id];if(!o.del)all[id]=norm(id,o)}
  rows=Object.values(all).filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.d)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(a.id<b.id?1:-1))};
 const be=r=>+r.d.slice(0,4)+543;
@@ -153,9 +153,10 @@ const busy=()=>{const a=SR.activeElement;return a&&a.matches&&a.matches("input[d
 let importing=false;
 /** Reads both stores into the page's own variables, then redraws. */
 function sync(){const ms=main.state,ss=sec.state;
- over=byId(main,"shoots");pOver=byId(main,"people",fk);crew=byId(sec,"crew",fk);
+ archived={};for(const a of main.docs("archive"))if(a.rows&&typeof a.rows=="object")Object.assign(archived,a.rows);
+ over={...archived,...byId(main,"shoots")};pOver=byId(main,"people",fk);crew=byId(sec,"crew",fk);
  for(const c of ["tpl","idc","wht"])blobs[c]=byId(sec,c);
- ready=ms.loaded;own=ms.canWrite&&ready;seeS=ss.loaded;ownS=ss.canWrite&&seeS;
+ ready=ms.loaded;own=ms.canWrite&&ms.editor&&ready;seeS=ss.loaded;ownS=ss.canWrite&&ss.editor&&seeS;
  app.classList.toggle("ro",!own);
  mergeP();merge();
  const shut=!ms.loaded&&(ms.phase=="nochannel"||ms.phase=="restricted");
@@ -221,7 +222,7 @@ async function save(r,prev,msg,keep){const {id,...data}=r;
  if(data.del)delete over[id];else over[id]=data;merge();if(!keep)render();
  if(msg)toast(msg,prev?()=>save(prev,null,"เลิกทำแล้ว"):null);
  status("กำลังบันทึก…");
- try{if(data.del)await main.remove("shoots",id);else await main.change("shoots",id,h=>h&&JSON.stringify(h)===JSON.stringify(data)?h:data);status("บันทึกแล้ว · ข้อมูลร่วมกัน","ok")}
+ try{if(data.del&&archived[id])await main.change("shoots",id,()=>({del:true}));else if(data.del)await main.remove("shoots",id);else await main.change("shoots",id,h=>h&&JSON.stringify(h)===JSON.stringify(data)?h:data);status("บันทึกแล้ว · ข้อมูลร่วมกัน","ok")}
  catch(e){console.error("CAMQ save",e);status("บันทึกไม่สำเร็จ","bad");toast(errText(e));sync()}}
 const find=id=>rows.find(r=>r.id==id);
 const copy=r=>({id:r.id,d:r.d,e:r.e||"",p:r.p,t:r.t,j:r.j||"",cam:[...r.cam],ast:[...r.ast],r:r.r||"",x:!!r.x,ok:!!r.ok});
@@ -461,7 +462,11 @@ async function importFiles(files){if(!(own&&ownS)){toast("นำเข้าไ�
  for(const f of files){let o;try{o=JSON.parse(await f.text())}catch(e){toast("อ่านไฟล์ "+f.name+" ไม่ได้ (ต้องเป็น .json)");return}
   const x=readExport(o);for(const col in x)Object.assign(merged[col]??={},x[col])}
  // parts before the records that point at them, so a file is never half there
- const order=["tplpart","idcpart","whtpart","tpl","idc","wht","people","crew","shoots"],jobs=[];
+ // past shoots go into one archive record per year (Buzz holds at most 256 unconfirmed sends per device)
+ const sh=merged.shoots??={};for(const a of Object.values(merged.archive||{}))if(a&&a.rows)for(const id in a.rows)if(!(id in sh))sh[id]=a.rows[id];
+ const ar=merged.archive={},live=new Set(main.docs("shoots").map(x=>x.id));
+ for(const id of Object.keys(sh)){const d=sh[id];if(d.del||!/^\d{4}-/.test(d.d||"")||d.d>=CUT)continue;(ar["y"+d.d.slice(0,4)]??={rows:{}}).rows[id]=d;if(!live.has(id))delete sh[id]}
+ const order=["tplpart","idcpart","whtpart","tpl","idc","wht","people","crew","archive","shoots"],jobs=[];
  for(const col of order)for(const id in merged[col]||{})jobs.push([col,id,merged[col][id]]);
  if(!jobs.length){toast("ไม่พบข้อมูลในไฟล์");return}
  importing=true;let done=0,fail=0,skip=0;
