@@ -21,7 +21,7 @@ export { createStore, artifactId, COLLECTIONS_ALL, KIND, TYPE_PREFIX, CHANNEL_ID
 ${r("src/config.js")}
 const KIND = 45010;
 const TYPE_PREFIX = "camq.";
-const COLLECTIONS_ALL = ["shoots", "people", "archive", "crew", "tpl", "tplpart", "idc", "idcpart", "wht", "whtpart"];
+const COLLECTIONS_ALL = ["shoots", "people", "archive", "contact", "crew", "tpl", "tplpart", "idc", "idcpart", "wht", "whtpart"];
 const MAX_CONTENT_BYTES = 256 * 1024; // relay limit for one artifact
 const PAGE_SIZE = 100;
 const WRITE_TIMEOUT_MS = 30000;

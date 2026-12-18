@@ -12,7 +12,7 @@
 
 **ใครเห็นอะไร**
 
-| | ตารางคิว | บัญชี บัตรประชาชน ใบเสร็จ | แก้ไข |
+| | ตารางคิว · ชื่อ เบอร์ ธนาคาร เลขบัญชี | เลขบัตร ที่อยู่ รูปบัตร ใบเสร็จ | แก้ไข |
 |---|---|---|---|
 | Tun, Jumu | ✓ | ✓ | ✓ |
 | Prae, Pro และเอเจนต์ (Dobby, Pro-support, Lisa) | ✓ | – | – |
@@ -20,8 +20,8 @@
 
 ข้อมูลไม่ได้อยู่ใน repository นี้ แต่อยู่ในช่อง Buzz ส่วนตัว 2 ช่อง:
 
-- **#Cameraman Queue** – ตารางคิวและรายชื่อ Tun เป็นเจ้าของ Jumu เป็น bot คนอื่นเป็น guest (ดูได้อย่างเดียว)
-- **#Cameraman Queue · Private** – บัญชีธนาคาร บัตรประชาชน ฟอร์มใบเสร็จ มีแค่ Tun และ Jumu
+- **#Cameraman Queue** – ตารางคิว รายชื่อ และข้อมูลติดต่อ (ชื่อ เบอร์ ธนาคาร เลขบัญชี) Tun เป็นเจ้าของ Jumu เป็น bot คนอื่นเป็น guest (ดูได้อย่างเดียว)
+- **#Cameraman Queue · Private** – เลขบัตรประชาชน ที่อยู่ รูปบัตร ฟอร์มใบเสร็จ มีแค่ Tun และ Jumu
 
 คนที่ไม่ได้อยู่ในช่องจะเห็นแค่หน้า "ไม่มีสิทธิ์เข้าถึง" แม้จะติดตั้งปลั๊กอินแล้ว ปลั๊กอินยังรับเฉพาะข้อมูลที่ Tun หรือ Jumu เป็นคนเซ็น แม้แอดมินช่องจะโพสต์ได้ก็ตาม
 
@@ -49,7 +49,7 @@
 
 **Who sees what**
 
-| | Queue | Bank, ID, receipts | Edit |
+| | Queue · name, phone, bank, account | ID number, address, ID card, receipts | Edit |
 |---|---|---|---|
 | Tun, Jumu | ✓ | ✓ | ✓ |
 | Prae, Pro and their agents (Dobby, Pro-support, Lisa) | ✓ | – | – |
@@ -57,8 +57,8 @@
 
 Data is not in this repository. It lives in two private Buzz channels:
 
-- **#Cameraman Queue** – queue and directory. Tun is owner, Jumu is bot, everyone else is a guest (read-only).
-- **#Cameraman Queue · Private** – bank accounts, ID cards, receipt forms. Only Tun and Jumu.
+- **#Cameraman Queue** – queue, directory and contact details (name, phone, bank, account number). Tun is owner, Jumu is bot, everyone else is a guest (read-only).
+- **#Cameraman Queue · Private** – ID numbers, addresses, ID cards, receipt forms. Only Tun and Jumu.
 
 Someone who isn't in the channels sees only a "no access" screen, even with the plugin installed. The plugin also accepts only records signed by Tun or Jumu, so a channel admin posting records changes nothing.
 

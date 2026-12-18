@@ -7,10 +7,10 @@ export const inject = ["react", "pages", "relay"];
 export { createStore, artifactId, COLLECTIONS_ALL, KIND, TYPE_PREFIX, CHANNEL_ID, PRIVATE_CHANNEL_ID, EDITORS };
 
 /* ---------- settings: the only part to change per install ---------- */
-// The private channel that holds the queue (shoots, crew names). Members read it; guests read only.
+// The private channel that holds the queue (shoots, crew names, contact and bank details). Members read it; guests read only.
 // Tun owner, Jumu member or bot (they edit); Prae, Pro and their agents as guests (they read).
 const CHANNEL_ID = "14b020ce-18bc-4bf1-adbb-d3819ca8035c"; // #Cameraman Queue on perspective.megatech.network
-// The private channel for bank details, ID cards and receipt files: only Tun and Jumu as members.
+// The private channel for ID numbers, addresses, ID cards and receipt files: only Tun and Jumu as members.
 // Leave "" to keep everything in CHANNEL_ID.
 const PRIVATE_CHANNEL_ID = "3c76de01-e1d3-4781-8290-08c563e45968"; // #Cameraman Queue · Private
 // Optional second lock: only records signed by these keys count (npub or hex). [] = anyone who may post.
@@ -22,7 +22,7 @@ const EDITORS = [
 
 const KIND = 45010;
 const TYPE_PREFIX = "camq.";
-const COLLECTIONS_ALL = ["shoots", "people", "archive", "crew", "tpl", "tplpart", "idc", "idcpart", "wht", "whtpart"];
+const COLLECTIONS_ALL = ["shoots", "people", "archive", "contact", "crew", "tpl", "tplpart", "idc", "idcpart", "wht", "whtpart"];
 const MAX_CONTENT_BYTES = 256 * 1024; // relay limit for one artifact
 const PAGE_SIZE = 100;
 const WRITE_TIMEOUT_MS = 30000;
@@ -792,12 +792,17 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 /* The Freelance Cameraman Queue artifact, run as it is (vendor/artifact.html: its markup, styles and
  * code), inside a shadow root. Its claude.ai database is replaced by a small bridge (makeDb) onto
  * the stores, so the page looks and works exactly like the artifact:
- *   main channel:    shoots, people, archive (past shoots, one record per year)
- *   private channel: crew, tpl, idc, wht and their *part (bank, ID card, receipt files)
+ *   main channel:    shoots, people, archive (past shoots, one record per year), contact
+ *   private channel: crew, tpl, idc, wht and their *part (ID number, address, ID card, receipt files)
+ * The artifact keeps one "crew" record per person. The bridge splits it: name, phone and bank go to
+ * "contact" in the main channel, so everyone who can read the queue sees them; ID number and address
+ * stay in "crew" in the private channel. Reading "crew" joins the two again.
  * Only the bridge, the lock screen and the import button are new. */
 
-const MAIN_COLS = ["shoots", "people", "archive"];
+const MAIN_COLS = ["shoots", "people", "archive", "contact"];
 const SECRET_COLS = ["crew", "tpl", "tplpart", "idc", "idcpart", "wht", "whtpart"];
+const CONTACT_FIELDS = ["ti", "th", "en", "phone", "bank", "acct"]; // the rest of a crew record stays private
+const splitCrew = d => { const pub = {}, sec = {}; for (const k in d) (CONTACT_FIELDS.includes(k) ? pub : sec)[k] = d[k]; return { pub, sec }; };
 const CUT_DAY = "2026-12-10"; // shoots before this are history: packed into archive records on import
 
 function loadFonts() {
@@ -849,6 +854,12 @@ function mountQueue(host, relay) {
 
   /* what the artifact's database held, per collection: {id: data} */
   function current(col) {
+    if (col === "crew" && split) { // contact (main) + crew (private); old crew records may still hold contact fields
+      const o = {};
+      for (const d of main.docs("contact")) { const { id, ...data } = d; o[id] = data; }
+      for (const d of sec.docs("crew")) { const { id, ...data } = d, { pub, sec: s } = splitCrew(data); o[id] = { ...pub, ...(o[id] || {}), ...s }; }
+      return o;
+    }
     const st = storeOf(col), o = {};
     if (col === "shoots") for (const a of st.docs("archive")) if (a.rows && typeof a.rows === "object") for (const id in a.rows) o[id] = a.rows[id];
     for (const d of st.docs(col)) { const { id, ...data } = d; o[id] = data; }
@@ -861,12 +872,15 @@ function mountQueue(host, relay) {
     const blocked = ms.phase === "nochannel" || ms.phase === "restricted";
     lock.hidden = !blocked; app.hidden = blocked;
     for (const [col, set] of listeners) {
-      if (!storeOf(col).state.loaded) continue;
+      if (!loadedFor(col)) continue;
       const snap = snapOf(col), key = JSON.stringify(snap.docs.map(d => [d.id, d.data()]));
       if (last.get(col) === key) continue; last.set(col, key);
       for (const cb of set) try { cb(snap); } catch (e) { console.error("CAMQ snapshot", col, e); }
     }
   }
+  const blockedSt = s => s.phase === "nochannel" || s.phase === "restricted";
+  // crew joins two channels: ready when the main one has loaded and the private one has loaded or is shut to this viewer
+  const loadedFor = col => col === "crew" && split ? main.state.loaded && (sec.state.loaded || blockedSt(sec.state)) : storeOf(col).state.loaded;
   const wait = (st, ms) => new Promise(ok => { const t0 = Date.now(); const tick = () => { if (dead) return ok(); const s = st.state; if ((s.loaded && (!s.canWrite || s.me || s.editor)) || s.phase === "nochannel" || s.phase === "restricted" || Date.now() - t0 > ms) return ok(); setTimeout(tick, 150); }; tick(); });
 
   /* the artifact's database, on the stores */
@@ -879,8 +893,13 @@ function mountQueue(host, relay) {
       const i = path.indexOf("/"), col = path.slice(0, i), id = path.slice(i + 1), st = storeOf(col);
       return {
         async get() { const d = current(col)[id]; return { exists: !!d, id, data: () => d }; },
-        async set(data) { const clean = JSON.parse(JSON.stringify(data)); await st.change(col, id, h => h && JSON.stringify(h) === JSON.stringify(clean) ? h : clean); },
+        async set(data) {
+          const clean = JSON.parse(JSON.stringify(data)), put = (s, c, v) => s.change(c, id, h => h && JSON.stringify(h) === JSON.stringify(v) ? h : v);
+          if (col === "crew" && split) { const { pub, sec: s } = splitCrew(clean); await put(main, "contact", pub); await put(sec, "crew", s); return; }
+          await put(st, col, clean);
+        },
         async delete() {
+          if (col === "crew" && split) { await main.remove("contact", id); await sec.remove("crew", id); return; }
           if (col === "shoots" && current("archive")) { const inArchive = main.docs("archive").some(a => a.rows && id in a.rows); if (inArchive) { await st.change(col, id, () => ({ del: true })); return; } }
           await st.remove(col, id);
         },
@@ -950,7 +969,7 @@ function mountQueue(host, relay) {
     let fail = 0, i = 0;
     for (const [col, id, data] of jobs) {
       progress(++i, jobs.length);
-      try { const st = storeOf(col); if (col === "shoots" && data.del) await db.doc("shoots/" + id).delete(); else await st.change(col, id, h => h && JSON.stringify(h) === JSON.stringify(data) ? h : data); }
+      try { const st = storeOf(col); if (col === "shoots" && data.del) await db.doc("shoots/" + id).delete(); else if (col === "crew") await db.doc("crew/" + id).set(data); else await st.change(col, id, h => h && JSON.stringify(h) === JSON.stringify(data) ? h : data); }
       catch (e) { fail++; console.error("CAMQ import", col, id, e); }
     }
     return { n: jobs.length, fail };
