@@ -1,8 +1,8 @@
 /* ---------- settings: the only part to change per install ---------- */
-// The private channel that holds the queue (shoots, crew names). Members read it; guests read only.
+// The private channel that holds the queue (shoots, crew names, contact and bank details). Members read it; guests read only.
 // Tun owner, Jumu member or bot (they edit); Prae, Pro and their agents as guests (they read).
 const CHANNEL_ID = "14b020ce-18bc-4bf1-adbb-d3819ca8035c"; // #Cameraman Queue on perspective.megatech.network
-// The private channel for bank details, ID cards and receipt files: only Tun and Jumu as members.
+// The private channel for ID numbers, addresses, ID cards and receipt files: only Tun and Jumu as members.
 // Leave "" to keep everything in CHANNEL_ID.
 const PRIVATE_CHANNEL_ID = "3c76de01-e1d3-4781-8290-08c563e45968"; // #Cameraman Queue · Private
 // Optional second lock: only records signed by these keys count (npub or hex). [] = anyone who may post.
